@@ -7,6 +7,7 @@ import com.example.demo.weather.model.WeatherResponse;
 import com.example.demo.weather.service.WeatherService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 
@@ -21,6 +22,13 @@ import java.util.concurrent.CopyOnWriteArrayList;
 public class BriefingService {
 
     private static final Logger log = LoggerFactory.getLogger(BriefingService.class);
+
+    /**
+     * 定时简报会调用对话大模型，默认关闭以控制费用；按需接口不受影响。
+     */
+    @Value("${app.briefing.scheduled-enabled:true}")
+    private boolean scheduledEnabled = true;
+
     private final WeatherService weatherService;
     private final CareReminderService careReminderService;
     private final LlmService llmService;
@@ -39,6 +47,10 @@ public class BriefingService {
 
     @Scheduled(cron = "0 0 8 * * ?")
     public void scheduledBriefing() {
+        if (!scheduledEnabled) {
+            log.info("[Briefing] Scheduled generation disabled, skipping");
+            return;
+        }
         log.info("[Briefing] Starting scheduled daily briefing generation");
         try {
             String briefing = generateBriefingText(null);

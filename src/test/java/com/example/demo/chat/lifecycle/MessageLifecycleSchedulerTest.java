@@ -67,6 +67,19 @@ class MessageLifecycleSchedulerTest {
     }
 
     @Test
+    void disabledSummaryRetrySkipsSweepButKeepsArchiveCleanup() {
+        ReflectionTestUtils.setField(scheduler, "summaryRetryEnabled", false);
+        when(archiveRepository.deleteExpired(any(LocalDateTime.class), eq(1000))).thenReturn(0);
+
+        scheduler.retrySummaries();
+        scheduler.cleanupArchive();
+
+        verifyNoInteractions(summaryRepository, conversationRepository,
+                chatMemoryService, summaryStateStore);
+        verify(archiveRepository).deleteExpired(any(LocalDateTime.class), eq(1000));
+    }
+
+    @Test
     void cleanupUsesRetentionCutoffAndStopsAfterShortBatch() {
         when(archiveRepository.deleteExpired(any(LocalDateTime.class), eq(1000))).thenReturn(0);
 

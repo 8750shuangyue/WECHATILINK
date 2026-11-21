@@ -39,6 +39,12 @@ public class MessageLifecycleScheduler {
     @Value("${app.message-lifecycle.enabled:false}")
     private boolean enabled = false;
 
+    /**
+     * 摘要重试会调用对话大模型，默认关闭以控制费用；归档清理不受此开关影响。
+     */
+    @Value("${app.message-lifecycle.summary-retry-enabled:true}")
+    private boolean summaryRetryEnabled = true;
+
     @Value("${chat.memory.summary-keep-recent:5}")
     private int summaryKeepRecent = 5;
 
@@ -73,7 +79,7 @@ public class MessageLifecycleScheduler {
 
     @Scheduled(cron = "${app.message-lifecycle.summary-retry-cron:0 */10 * * * *}")
     public void retrySummaries() {
-        if (!enabled) {
+        if (!enabled || !summaryRetryEnabled) {
             return;
         }
         LocalDateTime now = LocalDateTime.now();
