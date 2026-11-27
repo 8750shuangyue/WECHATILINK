@@ -7,6 +7,7 @@ import com.example.demo.care.service.CareReminderService;
 import com.example.demo.care.service.MedicalTriageService;
 import com.example.demo.care.service.SpringAiCareWorkflowService;
 import com.example.demo.chat.LlmService;
+import com.example.demo.chat.SuggestionService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
@@ -32,6 +33,7 @@ public class AiController {
     private final CareReminderService careReminderService;
     private final MedicalTriageService medicalTriageService;
     private final LlmService llmService;
+    private final SuggestionService suggestionService;
 
     @PostMapping("/chat")
     public ResponseEntity<Map<String, Object>> chat(@RequestBody Map<String, String> request) {
@@ -58,12 +60,14 @@ public class AiController {
                                  HttpSession session) {
         String message = request.get("message");
         String systemPrompt = request.get("systemPrompt");
+        String userId = (String) session.getAttribute("user");
         String conversationId = (String) session.getAttribute("conversationId");
         if (conversationId == null || conversationId.isEmpty()) {
             conversationId = "web_" + System.currentTimeMillis() + "_" + System.nanoTime();
             session.setAttribute("conversationId", conversationId);
         }
         final String convId = conversationId;
+        final String finalUserId = userId;
         log.info("AI chat stream: conversationId={}, message={}", convId,
                 message != null && message.length() > 50 ? message.substring(0, 50) + "..." : message);
         SseEmitter emitter = new SseEmitter(120000L);
@@ -78,6 +82,7 @@ public class AiController {
                             }
                         },
                         emitter::complete);
+                suggestionService.saveQuestion(finalUserId, message, convId);
             } catch (Exception e) {
                 log.error("AI chat stream failed", e);
                 emitter.completeWithError(e);
@@ -139,6 +144,7 @@ public class AiController {
             response.put("error", e.getMessage());
         } finally {
             UserContextHolder.clear();
+            suggestionService.saveQuestion(userId, message, null);
         }
         return ResponseEntity.ok(response);
     }

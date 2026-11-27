@@ -11,7 +11,7 @@
 <header class="topbar">
     <div class="topbar-brand">
         <a href="/home" style="color:#fff;text-decoration:none;">← 返回首页</a>
-        &nbsp;|&nbsp; <span id="headerSys">AI 对话助手</span>
+        &nbsp;|&nbsp; <span id="headerSys">AI 对话</span>
     </div>
     <div class="topbar-right">
         <span id="greeting"></span>
@@ -79,6 +79,8 @@ capabilities.forEach(function(c) {
 });
 
 var imageBase64 = null;
+var lastUserQuestion = null;
+var lastBotAnswer = null;
 
 fetch('/api/auth/me').then(r => r.json()).then(data => {
     if (data.code === 200) document.getElementById('greeting').textContent = data.data.userName;
@@ -139,7 +141,8 @@ function toggleToolMode() {
 function clearChat() {
     var box = document.getElementById('chatMessages');
     box.innerHTML = '<div class="msg system-msg"><div class="msg-bubble system-bubble">已清空会话，可以开始新的提问。</div></div>';
-    document.getElementById('welcomeMsg') && null;
+    lastUserQuestion = null;
+    lastBotAnswer = null;
 }
 
 function handleImage(e) {
@@ -190,6 +193,7 @@ function addBotText(text, small) {
         text.replace(/</g, '&lt;').replace(/\n/g, '<br>') + '</div>';
     document.getElementById('chatMessages').appendChild(div);
     document.getElementById('chatMessages').scrollTop = document.getElementById('chatMessages').scrollHeight;
+    return div;
 }
 
 function renderGeneratedAsset(path) {
@@ -205,6 +209,70 @@ function renderGeneratedAsset(path) {
     }
     document.getElementById('chatMessages').appendChild(div);
     document.getElementById('chatMessages').scrollTop = document.getElementById('chatMessages').scrollHeight;
+}
+
+function addGuessCard(questions) {
+    if (!questions || questions.length === 0) return;
+    var div = document.createElement('div');
+    div.className = 'msg bot-msg';
+    div.id = 'guessCard_' + Date.now();
+
+    var card = document.createElement('div');
+    card.className = 'guess-card';
+
+    var header = document.createElement('div');
+    header.className = 'guess-header';
+    header.innerHTML = '<span class="guess-icon">💡</span> 猜你想问';
+    card.appendChild(header);
+
+    questions.forEach(function(q) {
+        var btn = document.createElement('button');
+        btn.className = 'guess-item';
+        btn.textContent = q;
+        btn.onclick = function() {
+            document.getElementById('msgInput').value = q;
+            removeGuessCards();
+            sendText();
+        };
+        card.appendChild(btn);
+    });
+
+    var dismissBtn = document.createElement('button');
+    dismissBtn.className = 'guess-dismiss';
+    dismissBtn.textContent = '不需要，我有其他问题';
+    dismissBtn.onclick = function() {
+        removeGuessCards();
+    };
+    card.appendChild(dismissBtn);
+
+    div.appendChild(card);
+    document.getElementById('chatMessages').appendChild(div);
+    document.getElementById('chatMessages').scrollTop = document.getElementById('chatMessages').scrollHeight;
+}
+
+function removeGuessCards() {
+    document.querySelectorAll('[id^="guessCard_"]').forEach(function(el) {
+        el.remove();
+    });
+}
+
+async function fetchGuessQuestions(currentQuestion, currentAnswer) {
+    try {
+        var res = await fetch('/api/suggestion/guess', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                currentQuestion: currentQuestion,
+                currentAnswer: currentAnswer ? currentAnswer.substring(0, 500) : null
+            })
+        });
+        var data = await res.json();
+        if (data.success && data.questions && data.questions.length > 0) {
+            addGuessCard(data.questions);
+        }
+    } catch (e) {
+        // 猜你想问失败不影响主流程
+    }
 }
 
 async function sendTextWithTools(text) {
@@ -223,6 +291,7 @@ async function sendTextWithTools(text) {
         }
         var content = (data.content || '').replace(/\[(IMAGE|AUDIO):[^\]]*\]/g, '').trim();
         addBotText(content || '处理完成');
+        lastBotAnswer = content;
 
         if (data.toolCallHistory && data.toolCallHistory.length) {
             var summary = '🔧 工具调用：' + data.toolCallHistory.map(function (t) {
@@ -232,6 +301,8 @@ async function sendTextWithTools(text) {
         }
 
         (data.generatedFiles || []).forEach(function (p) { renderGeneratedAsset(p); });
+
+        fetchGuessQuestions(text, content);
     } catch (e) {
         hideThinking();
         addBotText('请求失败：' + e.message);
@@ -242,9 +313,12 @@ async function sendText() {
     var text = document.getElementById('msgInput').value.trim();
     if (!text && !imageBase64) { showToast('请输入消息或选择图片'); return; }
 
+    removeGuessCards();
+
     var displayText = text || '[图片]';
     var now = new Date().toLocaleTimeString('zh-CN', {hour:'2-digit',minute:'2-digit',second:'2-digit'});
     addMessage(displayText, 'out', '我', now);
+    lastUserQuestion = text;
 
     if (imageBase64) {
         var imgDiv = document.createElement('div');
@@ -296,6 +370,9 @@ async function sendText() {
                 }
             }
             if (!acc) liveBubble.textContent = 'AI 没有回复，请稍后再试';
+            lastBotAnswer = acc;
+
+            fetchGuessQuestions(text, acc);
         } else {
             var res = await fetch('/api/care/qa', {
                 method: 'POST',
@@ -306,6 +383,8 @@ async function sendText() {
             var reply = (x.data && x.data.reply) ? x.data.reply : null;
             if (reply) {
                 addMessage(reply, 'in', 'AI', new Date().toLocaleTimeString('zh-CN', {hour:'2-digit',minute:'2-digit',second:'2-digit'}));
+                lastBotAnswer = reply;
+                fetchGuessQuestions('请分析这张图片', reply);
             } else {
                 showToast(x.error || 'AI 没有回复，请稍后再试');
             }
@@ -389,7 +468,6 @@ async function uploadVoice() {
     }
 }
 
-// 不支持录音的浏览器直接隐藏麦克风按钮
 (function () {
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
         var btn = document.getElementById('micBtn');
@@ -441,6 +519,53 @@ async function logout() {
         0%, 100% { box-shadow: 0 0 0 0 rgba(244,63,94,.35); }
         50% { box-shadow: 0 0 0 8px rgba(244,63,94,0); }
     }
+
+    .guess-card {
+        background: #f8fffc;
+        border: 1px solid rgba(30,138,80,.2);
+        border-radius: 12px;
+        padding: 14px 16px;
+        max-width: 480px;
+        box-shadow: 0 2px 10px rgba(30,138,80,.08);
+    }
+    .guess-header {
+        font-size: 13px;
+        font-weight: 600;
+        color: #1e8a50;
+        margin-bottom: 10px;
+    }
+    .guess-icon { margin-right: 4px; }
+    .guess-item {
+        display: block;
+        width: 100%;
+        text-align: left;
+        background: #fff;
+        border: 1px solid rgba(30,138,80,.15);
+        border-radius: 8px;
+        padding: 10px 14px;
+        margin-bottom: 8px;
+        font-size: 14px;
+        color: #333;
+        cursor: pointer;
+        transition: .2s;
+    }
+    .guess-item:hover {
+        background: #eef9f3;
+        border-color: rgba(30,138,80,.4);
+        transform: translateX(2px);
+    }
+    .guess-dismiss {
+        display: block;
+        width: 100%;
+        background: transparent;
+        border: none;
+        color: #999;
+        font-size: 12px;
+        cursor: pointer;
+        margin-top: 6px;
+        padding: 4px;
+    }
+    .guess-dismiss:hover { color: #666; }
 </style>
 <script src="/js/guard.js"></script>
 <script src="/js/common.js"></script>
