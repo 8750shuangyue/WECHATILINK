@@ -1,6 +1,6 @@
 # Sekai PetPlant · AI 宠物 / 绿植护理平台
 
-> 最近更新：2026-10-19（RAG 流式注入修复 + 评测阈值对齐：factScore 0.47→0.50）
+> 最近更新：2026-11-27（新增猜你想问功能：问题历史记录 + LLM 推荐后续问题）
 
 一个以 **AI Agent 为核心**的一站式宠物与绿植智能护理 Web 平台：覆盖养护问答、AI 识图诊断、护理档案与提醒、知识库 RAG、商城库存、社区分享、每日简报、数据观测等全链路场景。
 
@@ -50,7 +50,8 @@
 - **Spring AI 工具对话（`ToolCallingService`）**：24 个 `@Tool` 注册为模型可用函数，支持多工具顺序调用（如“查杭州天气 → 生成西湖风景图”），工具执行结果自动回填对话上下文；
 - **流式输出**：`/api/ai/chat/stream` 以 SSE 打字机效果返回，对话体验更流畅；
 - **语音输入**：聊天页麦克风录音 → ffmpeg 转 WAV → DashScope ASR 语音识别成文字；
-- **多模态工具**：图片分析、图片生成 / 编辑、文档解析、语音合成，工具结果（图片 / 音频）直接渲染在聊天流中。
+- **多模态工具**：图片分析、图片生成 / 编辑、文档解析、语音合成，工具结果（图片 / 音频）直接渲染在聊天流中；
+- **猜你想问**：每次 AI 回复完成后，系统自动基于当前问答上下文和用户历史提问记录，调用 LLM 生成 3 个可能想问的后续问题，以卡片形式展示在回复下方。用户点击推荐问题即自动发送进入新一轮对话，点击"不需要"则关闭卡片等待自行输入。类似作业帮的猜你想问功能，提升对话连贯性和用户体验。
 
 ### 2. 工具调用体系（Agent 的“手”）
 
@@ -261,7 +262,7 @@ flowchart TB
 src/main/java/com/example/demo/
 ├── agent/              # 自研 Agent 引擎：AgentService、工具基类与 8 个 BaseTool
 ├── ai/                 # AI 对话层：Controller、流式 SSE、工具调用服务与 23 个 @Tool
-├── chat/               # 对话记忆持久化、语义摘要、RAG 向量库
+├── chat/               # 对话记忆持久化、语义摘要、RAG 向量库、猜你想问（SuggestionService）
 ├── kb/                 # 知识库后台：上传、分块、向量化、检索
 ├── aicare/             # 宠物 / 植物档案（/api/pet、/api/plant）
 ├── care/               # 护理记录、识图诊断、护理问答、提醒服务
@@ -298,7 +299,7 @@ src/main/resources/static/
 ├── index.html           # 登录前落地页
 ├── login.html register.html   # 登录 / 注册
 ├── home.html            # 登录后工作台
-├── chat.html            # AI 对话（支持工具模式 / 语音输入 / SSE 流式）
+├── chat.html            # AI 对话（支持工具模式 / 语音输入 / SSE 流式 / 猜你想问）
 ├── care.html            # 护理中心
 ├── disease.html         # 识图诊断
 ├── gallery.html         # 图片中心
@@ -337,6 +338,8 @@ src/main/resources/static/
 | 账号 | `/api/auth/register` `/login` `/logout` `/me` | 注册、登录、登出、当前用户 |
 | AI 对话 | `/api/ai/chat` `/api/ai/chat/stream` | 普通对话 / SSE 流式对话 |
 | AI 工具模式 | `/api/ai/chat-with-tools` | 工具对话（可选 systemPrompt / allowedTools） |
+| 猜你想问 | `POST /api/suggestion/guess` | 基于当前问答 + 历史提问生成 3 个推荐后续问题 |
+| 提问历史 | `GET /api/suggestion/history` | 查看当前用户最近 10 条提问记录 |
 | 工具清单 | `/api/ai/tools/registered` | 查看已注册工具 |
 | AI 护理流程 | `/api/ai/care/workflow` `/triage` `/reminder…` `/records…` `/plan/generate` | Agent 驱动的护理工作流 / 分诊 / 提醒 / 用药记录 / 护理计划 |
 | 语音识别 | `POST /api/asr/transcribe` | 上传录音转文字 |
