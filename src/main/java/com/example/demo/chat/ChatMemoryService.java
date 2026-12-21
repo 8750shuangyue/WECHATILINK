@@ -257,7 +257,7 @@ public class ChatMemoryService {
         String prompt = "请将以下对话历史浓缩为一段简短的摘要，保留核心事实和用户意图：\n\n" + sb.toString();
 
         try {
-            String summary = llmService.chat(prompt, "你是一个专业的对话摘要助手，请将对话内容压缩为简明扼要的摘要。");
+            String summary = llmService.chatLite(prompt, "你是一个专业的对话摘要助手，请将对话内容压缩为简明扼要的摘要。");
             return summary.trim();
         } catch (IOException e) {
             logger.error("Failed to generate rolling summary", e);

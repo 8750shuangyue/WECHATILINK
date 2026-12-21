@@ -230,7 +230,7 @@ class ChatMemoryServiceTest {
         ReflectionTestUtils.setField(service, "maxTokens", 10_000L);
 
         LlmService llmService = mock(LlmService.class);
-        when(llmService.chat(anyString(), anyString())).thenReturn("用户正在为宠物调整饮水方案。");
+        when(llmService.chatLite(anyString(), anyString())).thenReturn("用户正在为宠物调整饮水方案。");
         ReflectionTestUtils.setField(service, "llmService", llmService);
 
         repository.addMessage("user-a", "conversation-a", new ChatMessage("user", "old-1"));
@@ -337,7 +337,7 @@ class ChatMemoryServiceTest {
 
         LlmService llmService = mock(LlmService.class);
         AtomicReference<String> capturedPrompt = new AtomicReference<>();
-        when(llmService.chat(anyString(), anyString())).thenAnswer(invocation -> {
+        when(llmService.chatLite(anyString(), anyString())).thenAnswer(invocation -> {
             capturedPrompt.set(invocation.getArgument(0));
             return "摘要内容";
         });
@@ -373,7 +373,7 @@ class ChatMemoryServiceTest {
         ReflectionTestUtils.setField(service, "summaryKeepRecent", 1);
 
         LlmService llmService = mock(LlmService.class);
-        when(llmService.chat(anyString(), anyString())).thenAnswer(invocation -> {
+        when(llmService.chatLite(anyString(), anyString())).thenAnswer(invocation -> {
             repository.clear("user-a", "conversation-a");
             return "摘要内容";
         });

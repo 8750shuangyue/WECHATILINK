@@ -10,6 +10,7 @@ public class DashScopeConfig {
     private String apiKey;
     private String baseUrl;
     private String model;
+    private String liteModel = "deepseek-flash";
     private String embeddingModel = "text-embedding-v2";
     private Embedding embedding = new Embedding();
     private Rerank rerank = new Rerank();
@@ -39,6 +40,14 @@ public class DashScopeConfig {
 
     public void setModel(String model) {
         this.model = model;
+    }
+
+    public String getLiteModel() {
+        return liteModel;
+    }
+
+    public void setLiteModel(String liteModel) {
+        this.liteModel = liteModel;
     }
 
     public String getEmbeddingModel() {

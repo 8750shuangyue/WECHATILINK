@@ -56,7 +56,7 @@ public class CommunityService {
         // Auto-generate tags using LLM
         try {
             String tagPrompt = "请为以下内容生成3-5个相关标签，用逗号分隔，每个标签以#开头，如：#猫咪呕吐 #多肉徒长。内容：" + content;
-            String tagResult = llmService.chat(tagPrompt);
+            String tagResult = llmService.chatLite(tagPrompt);
             if (tagResult != null && !tagResult.isEmpty()) {
                 post.setTags(tagResult.trim());
             }

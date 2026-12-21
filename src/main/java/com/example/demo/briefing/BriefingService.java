@@ -122,6 +122,6 @@ public class BriefingService {
             7. 使用emoji让内容更生动
             """;
 
-        return llmService.chat(context.toString(), systemPrompt);
+        return llmService.chatLite(context.toString(), systemPrompt);
     }
 }

@@ -94,8 +94,28 @@ public class LlmService {
     }
 
     public String chat(String userMessage, String systemPrompt) throws IOException {
+        return chatWithModel(userMessage, systemPrompt, config.getModel());
+    }
+
+    /**
+     * 低价值后台任务（每日简报、对话摘要）入口，使用配置的轻量模型以控制成本。
+     * 未配置 dashscope.lite-model 时回退主模型。
+     */
+    public String chatLite(String userMessage) throws IOException {
+        return chatLite(userMessage, null);
+    }
+
+    public String chatLite(String userMessage, String systemPrompt) throws IOException {
+        String liteModel = config.getLiteModel();
+        if (liteModel == null || liteModel.isBlank()) {
+            liteModel = config.getModel();
+        }
+        return chatWithModel(userMessage, systemPrompt, liteModel);
+    }
+
+    private String chatWithModel(String userMessage, String systemPrompt, String model) throws IOException {
         JSONObject requestBody = new JSONObject();
-        requestBody.put("model", config.getModel());
+        requestBody.put("model", model);
         
         JSONArray messages = new JSONArray();
         

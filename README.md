@@ -401,7 +401,7 @@ java -jar target/demo-0.0.1-SNAPSHOT.jar
 | 配置项 | 用途 |
 | --- | --- |
 | `spring.datasource.url` | MySQL 连接串（默认 `localhost:3306/ilink_chat`） |
-| `dashscope.*` | 大模型对话 / Embedding / 视觉 / 图像 / ASR 的密钥与模型 |
+| `dashscope.*` | 大模型对话 / Embedding / 视觉 / 图像 / ASR 的密钥与模型；`dashscope.model` 为主对话模型，`dashscope.lite-model`（默认 `deepseek-flash`）用于每日简报、对话摘要等低价值后台任务 |
 | `chat.memory.*` | 对话记忆窗口、摘要阈值 |
 | `chat.vectorstore.*` | RAG 检索开关、Top-K、相似度阈值 |
 | `weather.api.*` | 心知天气 |

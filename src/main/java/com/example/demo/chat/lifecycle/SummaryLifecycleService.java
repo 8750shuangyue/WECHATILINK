@@ -117,7 +117,7 @@ public class SummaryLifecycleService {
             }
 
             String prompt = buildSummaryPrompt(claim.oldSummary(), compacted);
-            String summary = llmService.chat(prompt, SUMMARY_SYSTEM_PROMPT);
+            String summary = llmService.chatLite(prompt, SUMMARY_SYSTEM_PROMPT);
             if (summary == null || summary.isBlank()) {
                 throw new IllegalStateException("LLM returned an empty summary");
             }

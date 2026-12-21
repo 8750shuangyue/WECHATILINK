@@ -61,12 +61,12 @@ class SummaryLifecycleServiceTest {
         SummaryClaim claim = new SummaryClaim("c1", "旧事实：用户养了一只猫", 0L, 1L, 1);
         when(stateStore.claim(eq("c1"), any(LocalDateTime.class), any()))
                 .thenReturn(claim);
-        when(llmService.chat(anyString(), anyString())).thenReturn("合并后的摘要");
+        when(llmService.chatLite(anyString(), anyString())).thenReturn("合并后的摘要");
 
         service.summarize("user-a", "c1");
 
         ArgumentCaptor<String> prompt = ArgumentCaptor.forClass(String.class);
-        verify(llmService).chat(prompt.capture(), anyString());
+        verify(llmService).chatLite(prompt.capture(), anyString());
         assertTrue(prompt.getValue().contains("旧摘要"));
         assertTrue(prompt.getValue().contains("旧事实：用户养了一只猫"));
         assertTrue(prompt.getValue().contains("用户: q1"));
@@ -117,7 +117,7 @@ class SummaryLifecycleServiceTest {
         SummaryClaim claim = new SummaryClaim("c1", "old", 0L, 1L, 1);
         when(stateStore.claim(eq("c1"), any(LocalDateTime.class), any()))
                 .thenReturn(claim);
-        when(llmService.chat(anyString(), anyString()))
+        when(llmService.chatLite(anyString(), anyString()))
                 .thenThrow(new IOException("llm unavailable"));
 
         service.summarize("user-a", "c1");
@@ -139,7 +139,7 @@ class SummaryLifecycleServiceTest {
         SummaryClaim claim = new SummaryClaim("c1", "old", 0L, 1L, 1);
         when(stateStore.claim(eq("c1"), any(LocalDateTime.class), any()))
                 .thenReturn(claim);
-        when(llmService.chat(anyString(), anyString())).thenReturn("summary");
+        when(llmService.chatLite(anyString(), anyString())).thenReturn("summary");
         org.mockito.Mockito.doThrow(new SummaryApplyException(
                         "c1", SummaryApplyException.Reason.CONFLICT))
                 .when(compactionWriter).apply(any(), anyString(), anyLong(),
