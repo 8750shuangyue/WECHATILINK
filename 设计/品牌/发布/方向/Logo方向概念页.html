@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sekai PetPlant · Logo 方向概念页</title>
+  <style>
+    :root {
+      --canvas: #eef0ea;
+      --paper: #fdfdf9;
+      --ink: #17251f;
+      --muted: #5f6f66;
+      --line: #d4ddd5;
+      --brand: #1f7a4d;
+      --forest: #143f31;
+      --lime: #b7e59a;
+      --font: "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+      --round: "Arial Rounded MT Bold", "Trebuchet MS", "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 44px;
+      color: var(--ink);
+      background: var(--canvas);
+      font-family: var(--font);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .sheet {
+      width: min(1512px, 100%);
+      margin: 0 auto;
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 36px;
+      margin-bottom: 26px;
+    }
+
+    .kicker {
+      margin: 0 0 10px;
+      color: var(--brand);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: var(--round);
+      font-size: 44px;
+      line-height: 1.12;
+      letter-spacing: -.04em;
+    }
+
+    .sheet-header p {
+      max-width: 520px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.75;
+      text-align: right;
+    }
+
+    .direction {
+      display: grid;
+      grid-template-columns: 410px minmax(0, 1fr);
+      gap: 26px;
+      margin-top: 20px;
+      padding: 26px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+    }
+
+    .direction.recommended {
+      border: 2px solid var(--brand);
+      box-shadow: 0 18px 46px rgba(20, 63, 49, .09);
+    }
+
+    .description {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 12px 10px;
+    }
+
+    .direction-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 11px;
+    }
+
+    .number {
+      color: var(--muted);
+      font-family: Consolas, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .12em;
+    }
+
+    .recommend {
+      padding: 5px 10px;
+      color: #fdfdf9;
+      background: var(--brand);
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .08em;
+    }
+
+    .description h2 {
+      margin: 0;
+      font-size: 34px;
+      line-height: 1.14;
+      letter-spacing: -.04em;
+    }
+
+    .why {
+      margin: 15px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.75;
+    }
+
+    .use {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 18px;
+    }
+
+    .use span {
+      padding: 6px 10px;
+      color: var(--forest);
+      background: #e8f1ea;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 750;
+    }
+
+    .scenes {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 13px;
+    }
+
+    .scene {
+      position: relative;
+      display: flex;
+      min-height: 224px;
+      align-items: center;
+      justify-content: center;
+      padding: 38px 18px 22px;
+      overflow: hidden;
+      background: #f3f4ef;
+      border: 1px solid #dde4de;
+      border-radius: 21px;
+    }
+
+    .scene::before {
+      position: absolute;
+      top: 14px;
+      left: 17px;
+      color: #73827a;
+      font-family: Consolas, monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .scene.light::before { content: "01 / 浅底主标"; }
+    .scene.dark::before { content: "02 / 深底主标"; }
+    .scene.icon::before { content: "03 / 小图标"; }
+
+    .scene.light img {
+      width: 100%;
+      max-width: 300px;
+      height: auto;
+    }
+
+    .scene.dark {
+      background: var(--forest);
+      border-color: var(--forest);
+    }
+
+    .scene.dark::before {
+      color: #a9beb2;
+    }
+
+    .scene.dark img {
+      width: 100%;
+      max-width: 300px;
+      height: auto;
+    }
+
+    .icon-pair {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 20px;
+      width: 100%;
+    }
+
+    .icon-sample {
+      display: grid;
+      justify-items: center;
+      gap: 8px;
+    }
+
+    .icon-sample img:first-child {
+      display: block;
+      width: 78px;
+      height: 78px;
+    }
+
+    .icon-sample.small img:first-child {
+      width: 32px;
+      height: 32px;
+    }
+
+    .icon-sample span {
+      color: #73827a;
+      font-family: Consolas, monospace;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .footnote {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 36px;
+      margin-top: 24px;
+      padding: 20px 24px;
+      color: var(--muted);
+      background: rgba(253, 253, 249, .74);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      font-size: 12px;
+      line-height: 1.75;
+    }
+
+    .footnote strong {
+      color: var(--ink);
+    }
+
+    .footnote p {
+      max-width: 930px;
+      margin: 0;
+    }
+
+    .stamp {
+      flex: 0 0 auto;
+      color: var(--brand);
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 1240px) {
+      body {
+        padding: 28px;
+      }
+
+      .direction {
+        grid-template-columns: 1fr;
+      }
+
+      .description {
+        padding: 2px 2px 8px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      body {
+        padding: 18px;
+      }
+
+      .sheet-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .sheet-header p {
+        text-align: left;
+      }
+
+      .direction {
+        padding: 18px;
+      }
+
+      .scenes {
+        grid-template-columns: 1fr;
+      }
+
+      .footnote {
+        flex-direction: column;
+        gap: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="sheet">
+    <header class="sheet-header">
+      <div>
+        <p class="kicker">Sekai PetPlant · Logo Direction Sheet</p>
+        <h1>一株会照顾宠物的小芽。</h1>
+      </div>
+      <p>先给三个不一样的方向，不靠换色凑数。每个方向都同时看浅底、深底和 32px 缩小后的识别度，选一个再重画正式 SVG。</p>
+    </header>
+
+    <section class="direction">
+      <div class="description">
+        <div class="direction-meta">
+          <span class="number">DIRECTION 01</span>
+          <span class="use"><span>文字标</span></span>
+        </div>
+        <h2>字里长芽</h2>
+        <p class="why">名字本身就会长大。小写 <strong>petplant</strong> 很亲昵，把字母 <strong>l</strong> 的头顶长成一株嫩芽：不必解释，看到字就知道这里有植物。</p>
+        <div class="use">
+          <span>官网页头</span>
+          <span>内容标题</span>
+          <span>横向招牌</span>
+        </div>
+      </div>
+      <div class="scenes">
+        <div class="scene light"><img src="01-字里长芽-浅底.svg" alt="字里长芽浅底主标"></div>
+        <div class="scene dark"><img src="01-字里长芽-深底.svg" alt="字里长芽深底主标"></div>
+        <div class="scene icon">
+          <div class="icon-pair">
+            <div class="icon-sample"><img src="01-字里长芽-图标.svg" alt="字里长芽图标"><span>64px</span></div>
+            <div class="icon-sample small"><img src="01-字里长芽-图标.svg" alt="32px 字里长芽图标"><span>32px</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="direction recommended">
+      <div class="description">
+        <div class="direction-meta">
+          <span class="number">DIRECTION 02</span>
+          <span class="recommend">这次更推荐</span>
+        </div>
+        <h2>芽猫</h2>
+        <p class="why">两只猫耳其实是两片叶子，中间是一张刚发芽的小脸。它既有宠物品牌的亲近，也有植物品牌的生长感；缩小成一个头像时，仍然是一张会让人停一下的脸。</p>
+        <div class="use">
+          <span>App 图标</span>
+          <span>社媒头像</span>
+          <span>周边与贴纸</span>
+        </div>
+      </div>
+      <div class="scenes">
+        <div class="scene light"><img src="02-芽猫-浅底.svg" alt="芽猫浅底主标"></div>
+        <div class="scene dark"><img src="02-芽猫-深底.svg" alt="芽猫深底主标"></div>
+        <div class="scene icon">
+          <div class="icon-pair">
+            <div class="icon-sample"><img src="02-芽猫-图标.svg" alt="芽猫图标"><span>64px</span></div>
+            <div class="icon-sample small"><img src="02-芽猫-图标.svg" alt="32px 芽猫图标"><span>32px</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="direction">
+      <div class="description">
+        <div class="direction-meta">
+          <span class="number">DIRECTION 03</span>
+          <span class="use"><span>字母标</span></span>
+        </div>
+        <h2>SP 猫爪芽</h2>
+        <p class="why"><strong>S</strong> 像一条卷起来的猫尾，尾巴梢冒出一片叶子；<strong>P</strong> 的圆肚是浅绿爪垫，里面藏着小爪印。更短、更像一个品牌暗号，适合留给 App 图标和头像。</p>
+        <div class="use">
+          <span>App 图标</span>
+          <span>印章</span>
+          <span>小尺寸应用</span>
+        </div>
+      </div>
+      <div class="scenes">
+        <div class="scene light"><img src="03-SP猫爪芽-浅底.svg" alt="SP 猫爪芽浅底主标"></div>
+        <div class="scene dark"><img src="03-SP猫爪芽-深底.svg" alt="SP 猫爪芽深底主标"></div>
+        <div class="scene icon">
+          <div class="icon-pair">
+            <div class="icon-sample"><img src="03-SP猫爪芽-图标.svg" alt="SP 猫爪芽图标"><span>64px</span></div>
+            <div class="icon-sample small"><img src="03-SP猫爪芽-图标.svg" alt="32px SP 猫爪芽图标"><span>32px</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footnote">
+      <p><strong>初筛提醒：</strong>按名称和“猫耳 + 嫩芽 / 爪印 + 叶子”图形做了简单公开检索，没有看到同名的 “Sekai PetPlant” 标识；但 “Sekai” 一词被多个无关项目使用，猫与植物的组合也是常见视觉母题。正式启用前仍要做完整商标近似、文字商号与视觉检索，这一页不替代商标注册审查。</p>
+      <div class="stamp">Concept Only</div>
+    </footer>
+  </main>
+</body>
+</html>

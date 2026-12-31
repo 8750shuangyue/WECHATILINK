@@ -1,0 +1,784 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sekai PetPlant · 品牌样式 v1.0</title>
+<style>
+/*__FONT_FACES__*/
+
+:root{
+  --forest:#143F31; --brand:#1F7A4D; --sprout:#B7E59A; --leaf:#9BC77E; --clay:#B97636;
+  --ink:#17251F; --ink-2:#516259; --muted:#5F6F66; --line:#D4DDD5; --line-2:#DCE3DC;
+  --paper:#FDFDF9; --canvas:#EEF0EA; --soft:#E8F1EA; --tint:#F3F4EF; --white:#FFFFFF;
+  --display:"Fredoka","Noto Sans SC",sans-serif;
+  --body:"Nunito","Noto Sans SC",sans-serif;
+  --cn:"Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif;
+  --mono:"Consolas","SFMono-Regular","Menlo",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--canvas); color:var(--ink);
+  font-family:var(--body); font-size:16px; line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%}
+code{font-family:var(--mono);font-size:.88em;color:var(--forest);background:#EEF1EC;padding:2px 7px;border-radius:6px}
+
+.sheet{width:min(1440px,100%);margin:0 auto;padding:42px 56px 60px}
+
+/* ---------- 顶部 ---------- */
+.topline{display:flex;align-items:center;justify-content:space-between;margin-bottom:34px}
+.topline img{height:30px;width:auto}
+.topline-meta{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.16em;color:#73827A}
+
+/* ---------- Hero ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr);gap:56px;align-items:end;margin-bottom:34px}
+.kicker{font-family:var(--display);font-weight:600;font-size:13px;letter-spacing:.15em;color:var(--brand);margin-bottom:14px}
+.kicker b{font-weight:700}
+.hero h1{font-family:var(--cn);font-weight:800;font-size:52px;line-height:1.22;letter-spacing:-.025em;color:var(--forest)}
+.hero h1 .hl{color:var(--brand)}
+.hero-side p{font-size:16px;line-height:1.8;color:var(--muted)}
+.tagrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tagrow span{font-size:12.5px;font-weight:700;color:var(--forest);background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+
+/* ---------- 通用卡片 ---------- */
+.card{background:var(--paper);border:1px solid var(--line);border-radius:32px;padding:34px 38px 36px;margin-bottom:26px}
+.sec-head{display:flex;align-items:flex-start;gap:18px;margin-bottom:24px}
+.sec-no{font-family:var(--display);font-weight:700;font-size:44px;line-height:1;color:var(--brand);letter-spacing:-.02em}
+.sec-head h2{font-family:var(--cn);font-weight:800;font-size:29px;line-height:1.2;letter-spacing:-.02em;color:var(--forest)}
+.sec-head p{margin-top:7px;font-size:15px;line-height:1.65;color:var(--muted);max-width:720px}
+.sec-tag{margin-left:auto;flex:0 0 auto;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.14em;color:#73827A;border:1px solid var(--line);border-radius:999px;padding:6px 12px;margin-top:4px}
+
+/* ---------- 01 概念 → 正式 ---------- */
+.compare{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);gap:14px;align-items:stretch}
+.compare-item{display:flex;flex-direction:column;gap:12px}
+.compare-item figcaption{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;color:var(--muted)}
+.cap-no{font-family:var(--cn);font-size:12.5px;font-weight:700;color:var(--ink-2);background:#EEF1EC;border-radius:999px;padding:4px 11px}
+.cap-no.new{color:var(--paper);background:var(--forest)}
+.compare-canvas{flex:1;min-height:220px;background:var(--tint);border:1px solid #E3E8E1;border-radius:22px;display:grid;place-items:center;padding:26px 30px}
+.compare-canvas.old{display:flex;align-items:center;justify-content:flex-start;overflow:hidden;padding:0}
+.compare-canvas.old img{width:132%;max-width:none;flex:0 0 auto;margin-left:24px}
+.compare-canvas.new img{max-width:420px;width:88%}
+.compare-arrow{display:grid;place-items:center;font-family:var(--display);font-size:30px;color:var(--brand);font-weight:600}
+.notes3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.note{background:#F5F7F3;border-radius:18px;padding:18px 20px}
+.note strong{display:block;font-family:var(--display);font-weight:600;font-size:15px;color:var(--forest);margin-bottom:5px;letter-spacing:.01em}
+.note p{font-size:14px;line-height:1.7;color:var(--muted)}
+.meaning{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:18px;background:var(--forest);border-radius:22px;padding:22px 10px}
+.meaning div{padding:2px 24px;border-left:1px solid rgba(253,253,249,.16)}
+.meaning div:first-child{border-left:0}
+.meaning b{display:block;font-family:var(--display);font-weight:700;font-size:17px;color:var(--sprout);letter-spacing:.02em;margin-bottom:4px}
+.meaning span{font-size:14.5px;color:#DCE8E0;line-height:1.65}
+
+/* ---------- 02 Logo 家族 ---------- */
+.family-top{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.family-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:16px}
+.tile{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:18px 18px 16px;display:flex;flex-direction:column}
+.tile-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;padding:0 4px}
+.tile-head strong{font-size:14.5px;font-weight:800;font-family:var(--cn);color:var(--ink)}
+.tile-art{border-radius:18px;background:var(--tint);display:grid;place-items:center;min-height:152px;padding:22px 26px}
+.family-top .tile-art{min-height:176px}
+.tile-art.dark{background:var(--forest)}
+.tile-art.brand{background:var(--brand)}
+.tile-art.mist{background:#E8ECE6}
+.tile figcaption{margin-top:11px;padding:0 4px;font-size:13px;line-height:1.6;color:var(--muted)}
+.tile-art img.lock{width:88%;height:auto}
+.tile-art img.lock.small{width:76%}
+.icon-show{display:flex;align-items:center;gap:20px}
+.icon-show img.big{width:92px;height:92px}
+.icon-show img.mid{width:44px;height:44px}
+.icon-show img.sml{width:32px;height:32px}
+.glyph-split{display:grid;grid-template-columns:1fr 1fr;width:100%;height:152px;border-radius:18px;overflow:hidden;border:1px solid #E3E8E1}
+.glyph-split div{display:grid;place-items:center;padding:14px}
+.glyph-split .gl{background:#EEF0EA}
+.glyph-split .gd{background:#143F31}
+.glyph-split img{height:84px;width:auto}
+
+/* ---------- 03 构造 / 留白 / 最小尺寸 ---------- */
+.spec-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.spec{padding:6px 30px}
+.spec:first-child{padding-left:0}
+.spec:last-child{padding-right:0}
+.spec + .spec{border-left:1px solid var(--line-2)}
+.spec h3{font-family:var(--cn);font-size:15.5px;font-weight:800;color:var(--ink);margin-bottom:2px}
+.spec .spec-sub{font-size:13px;color:var(--muted);margin-bottom:16px}
+.stage{background:var(--tint);border:1px solid #E3E8E1;border-radius:20px;min-height:200px;display:grid;place-items:center;padding:22px}
+.construct{position:relative;width:176px;height:176px}
+.construct img{width:100%;height:100%}
+.construct .guide{position:absolute;left:10.2%;right:10.2%;top:10.2%;bottom:10.2%;border:1px dashed rgba(253,253,249,.55);border-radius:6px}
+.construct .vline{position:absolute;left:50%;top:0;bottom:0;border-left:1px dashed rgba(253,253,249,.32)}
+.construct .hline{position:absolute;top:50%;left:0;right:0;border-top:1px dashed rgba(253,253,249,.32)}
+.spec-foot{margin-top:12px;font-size:13px;line-height:1.65;color:var(--muted)}
+.spec-foot b{color:var(--forest);font-weight:700}
+.clearstage{background:var(--tint);border-radius:20px;min-height:200px;display:grid;place-items:center;padding:22px}
+.clearspace{position:relative;border:1.5px dashed var(--brand);border-radius:12px;padding:30px 40px;background:rgba(253,253,249,.85)}
+.clearspace img{width:250px;height:auto}
+.clearspace .x-tag{position:absolute;font-family:var(--display);font-weight:600;font-size:12px;color:var(--brand)}
+.clearspace .x-top{left:50%;top:8px;transform:translateX(-50%)}
+.clearspace .x-left{left:12px;top:50%;transform:translateY(-50%)}
+.minsize{display:flex;flex-direction:column;gap:14px}
+.minrow{display:flex;align-items:center;gap:18px;background:var(--tint);border-radius:16px;padding:14px 18px}
+.minrow img.log-min{width:120px;height:auto}
+.minrow .ic-wrap{display:flex;align-items:flex-end;gap:14px}
+.minrow .ic-wrap img{display:block}
+.minrow .lbl{font-size:12.5px;line-height:1.55;color:var(--muted);margin-left:auto;text-align:right}
+.minrow .lbl b{display:block;font-family:var(--display);font-weight:600;font-size:14px;color:var(--forest)}
+
+/* ---------- 04 颜色 ---------- */
+.swatch-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.swatch{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--paper);display:flex;flex-direction:column}
+.swatch .chip{height:108px;position:relative;padding:16px 18px;display:flex;flex-direction:column;justify-content:flex-end}
+.swatch .chip .hex{font-family:var(--display);font-weight:600;font-size:21px;letter-spacing:.02em;line-height:1}
+.swatch .chip .role{position:absolute;top:14px;left:18px;font-family:var(--cn);font-size:12px;font-weight:700;letter-spacing:.06em;padding:4px 10px;border-radius:999px}
+.swatch .meta{padding:14px 18px 16px}
+.swatch .meta strong{display:block;font-family:var(--cn);font-size:15.5px;font-weight:800;color:var(--ink);margin-bottom:3px}
+.swatch .meta p{font-size:13px;line-height:1.65;color:var(--muted)}
+.swatch .meta .cr{display:inline-block;margin-top:9px;font-family:var(--mono);font-size:11px;color:var(--forest);background:#EEF2ED;border-radius:6px;padding:2px 7px}
+.swatch .chip .split{position:absolute;left:0;right:0;bottom:0;height:10px;display:flex}
+.swatch .chip .split i{flex:1}
+.neutral-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:16px}
+.neutral{border:1px solid var(--line);border-radius:18px;background:var(--paper);overflow:hidden}
+.neutral .chip{height:58px;padding:10px 14px;display:flex;align-items:flex-end}
+.neutral .chip span{font-family:var(--display);font-weight:600;font-size:14px;letter-spacing:.02em}
+.neutral .meta{padding:10px 14px 12px}
+.neutral .meta strong{display:block;font-family:var(--cn);font-size:13.5px;font-weight:800;color:var(--ink)}
+.neutral .meta p{font-size:12px;line-height:1.6;color:var(--muted)}
+.color-bottom{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:16px;margin-top:18px}
+.ratio-box,.contrast-box{background:#F5F7F3;border-radius:22px;padding:20px 22px}
+.ratio-box h3,.contrast-box h3{font-family:var(--cn);font-size:15px;font-weight:800;color:var(--ink);margin-bottom:12px}
+.ratio-bar{display:flex;height:28px;border-radius:9px;overflow:hidden;border:1px solid rgba(20,63,49,.12)}
+.ratio-bar i{display:block;height:100%}
+.ratio-legend{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;margin-top:14px}
+.ratio-legend div{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.ratio-legend b{font-family:var(--mono);font-size:12px;color:var(--forest);margin-left:auto}
+.ratio-legend i{width:11px;height:11px;border-radius:4px;flex:0 0 auto;border:1px solid rgba(20,63,49,.14)}
+.ratio-note{margin-top:12px;font-size:12.5px;line-height:1.65;color:var(--muted)}
+.c-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px 22px}
+.c-row{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--ink-2);background:var(--paper);border:1px solid #E3E8E1;border-radius:11px;padding:7px 11px}
+.c-row .pair{position:relative;width:26px;height:18px;flex:0 0 auto}
+.c-row .pair i{position:absolute;top:0;width:18px;height:18px;border-radius:6px;border:1px solid rgba(20,63,49,.16)}
+.c-row .pair i:first-child{left:0}
+.c-row .pair i:last-child{left:8px}
+.c-row .name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c-row .ratio{font-family:var(--mono);font-size:11.5px;color:var(--forest);font-weight:700;margin-left:auto;white-space:nowrap}
+.c-row .badge{font-family:var(--mono);font-size:10px;font-weight:700;border-radius:5px;padding:1px 5px;white-space:nowrap}
+.badge.aaa{background:#DFF1E3;color:#143F31}
+.badge.aa{background:#E8F1EA;color:#1F7A4D}
+.badge.note{background:#F6ECDE;color:#8A5220}
+
+/* ---------- 05 字体 ---------- */
+.type-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:26px;align-items:start}
+.type-specimen{background:var(--tint);border:1px solid #E3E8E1;border-radius:22px;padding:26px 28px}
+.specimen-big{font-family:var(--display);font-weight:700;font-size:52px;line-height:1.12;letter-spacing:-.01em;color:var(--forest);margin-bottom:14px}
+.specimen-big span{font-family:var(--cn);font-weight:800;letter-spacing:-.02em}
+.specimen-mid{font-family:var(--cn);font-weight:700;font-size:22px;line-height:1.5;color:var(--ink);padding-top:12px;border-top:1px solid var(--line-2)}
+.specimen-body{margin-top:12px;font-size:15.5px;line-height:1.85;color:var(--muted)}
+.specimen-latin{margin-top:14px;font-family:var(--display);font-weight:600;font-size:15px;letter-spacing:.04em;color:var(--brand)}
+.type-table{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px}
+.type-table th{font-family:var(--cn);font-size:12px;font-weight:700;letter-spacing:.06em;color:#73827A;text-align:left;padding:0 10px 8px}
+.type-table td{padding:10px 10px;border-top:1px solid var(--line-2);vertical-align:middle;color:var(--ink-2)}
+.type-table td:first-child{font-family:var(--cn);font-weight:700;color:var(--ink);white-space:nowrap}
+.type-table td .fname{font-family:var(--display);font-weight:600;color:var(--forest)}
+.type-table td .fname.cn{font-family:var(--cn);font-weight:700}
+.type-table td .lic{font-family:var(--mono);font-size:11px;color:var(--brand);background:#EDF4EF;border-radius:6px;padding:2px 6px;white-space:nowrap}
+.type-table td .lic.sys{color:var(--muted);background:#EEF1EC}
+.type-table tr:last-child td{border-bottom:1px solid var(--line-2)}
+.type-note{margin-top:18px;background:#F5F7F3;border-radius:16px;padding:14px 18px;font-size:13.5px;line-height:1.75;color:var(--muted)}
+.type-note b{color:var(--forest)}
+
+/* ---------- 06 用法 ---------- */
+.subhead{display:flex;align-items:center;gap:10px;margin:4px 0 12px}
+.subhead h3{font-family:var(--cn);font-size:16px;font-weight:800;color:var(--ink)}
+.subhead .dot-ok,.subhead .dot-no{width:9px;height:9px;border-radius:50%}
+.subhead .dot-ok{background:var(--brand)}
+.subhead .dot-no{background:var(--clay)}
+.bg-chips{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+.bg-chip{border-radius:16px;border:1px solid var(--line);overflow:hidden;background:var(--paper)}
+.bg-chip .mini{height:74px;display:grid;place-items:center;padding:12px}
+.bg-chip .mini img{width:118px;height:auto}
+.bg-chip .cap{padding:7px 10px 9px;border-top:1px solid var(--line-2);display:flex;justify-content:space-between;align-items:center;gap:6px}
+.bg-chip .cap strong{font-family:var(--cn);font-size:12px;font-weight:700;color:var(--ink)}
+.bg-chip .cap span{font-family:var(--mono);font-size:10px;color:var(--muted)}
+.rules{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0 26px}
+.rule{display:flex;gap:10px;font-size:13.5px;line-height:1.65;color:var(--muted)}
+.rule b{display:block;font-family:var(--cn);color:var(--ink);font-weight:700}
+.rule .rn{font-family:var(--display);font-weight:600;font-size:13px;color:var(--brand);flex:0 0 auto;width:20px;height:20px;border-radius:50%;background:var(--soft);display:grid;place-items:center;margin-top:2px}
+.dont-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.dont{background:#FAFAF6;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.dont .badstage{height:122px;display:grid;place-items:center;position:relative;overflow:hidden;background:var(--tint)}
+.dont .badstage img{width:196px;height:auto}
+.dont .badstage .stretch{transform:scaleX(1.42)}
+.dont .badstage .squash{transform:scaleY(1.45) scaleX(.88)}
+.dont .badstage .rot{transform:rotate(-11deg)}
+.dont .badstage .glow{filter:drop-shadow(0 0 7px #B97636) drop-shadow(0 2px 2px rgba(0,0,0,.55));transform:translateY(1px)}
+.dont .badstage.chaos{background:repeating-linear-gradient(45deg,#F2A65A 0 18px,#7AA7FF 18px 36px,#EF7B8A 36px 54px,#F6D46B 54px 72px)}
+.dont .badstage.chaos img{width:180px}
+.dont .badstage.lowcontrast{background:var(--sprout)}
+.dont .badstage.retype{gap:12px}
+.dont .badstage.retype img{width:58px;height:auto}
+.dont .badstage .serif{font-family:"Times New Roman",Georgia,serif;font-style:italic;font-weight:700;font-size:30px;line-height:1.02;color:#3C3A8C}
+.dont figcaption{display:flex;align-items:center;gap:8px;padding:9px 14px;font-size:13px;font-weight:700;font-family:var(--cn);color:var(--ink-2);border-top:1px solid var(--line-2);background:var(--paper)}
+.dont figcaption i{font-style:normal;color:#B5532E;font-size:13px;line-height:1}
+
+/* ---------- 07 应用 ---------- */
+.app-top{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1fr);gap:30px;align-items:center}
+.app-social{border-radius:26px;overflow:hidden;border:1px solid var(--line);background:var(--tint)}
+.app-social img{width:100%;height:auto}
+.app-copy .app-kicker{font-family:var(--display);font-weight:600;font-size:12.5px;letter-spacing:.14em;color:var(--brand);margin-bottom:8px}
+.app-copy h3{font-family:var(--cn);font-weight:800;font-size:25px;letter-spacing:-.02em;color:var(--forest);line-height:1.3}
+.app-copy p{margin-top:12px;font-size:15px;line-height:1.8;color:var(--muted)}
+.app-points{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.app-points span{font-size:12.5px;font-weight:700;color:var(--forest);background:#F1F6F0;border:1px solid #DDE8DD;border-radius:999px;padding:5px 12px}
+.app-files{margin-top:18px;padding-top:14px;border-top:1px dashed var(--line);display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--muted)}
+.app-files code{font-size:12px}
+.app-bottom{margin-top:26px}
+.app-bottom .app-cap{display:flex;align-items:baseline;gap:14px;margin-bottom:12px;flex-wrap:wrap}
+.app-bottom .app-cap h3{font-family:var(--cn);font-weight:800;font-size:18px;color:var(--ink)}
+.app-bottom .app-cap p{font-size:13.5px;color:var(--muted)}
+.browser{border-radius:20px;border:1px solid var(--line);overflow:hidden;background:var(--paper)}
+.browser-bar{display:flex;align-items:center;gap:10px;padding:10px 16px;background:#E9ECE7;border-bottom:1px solid var(--line-2)}
+.browser-bar i{width:10px;height:10px;border-radius:50%;background:#C7CFC8;display:block}
+.browser-bar i:nth-child(1){background:#E3A7A0}
+.browser-bar i:nth-child(2){background:#E8CF9B}
+.browser-bar i:nth-child(3){background:#A9CDAE}
+.browser-bar .url{margin-left:12px;flex:1;height:26px;border-radius:999px;background:var(--paper);display:flex;align-items:center;padding:0 14px;font-family:var(--mono);font-size:11px;color:#73827A}
+.browser img{width:100%;height:auto;display:block}
+
+/* ---------- 08 文件清单 ---------- */
+.files-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.frow{display:flex;gap:14px;padding:9px 0;border-bottom:1px solid var(--line-2);align-items:baseline}
+.frow code{flex:0 0 auto;font-size:12px;min-width:128px;text-align:left}
+.frow span{font-size:13.5px;line-height:1.6;color:var(--muted)}
+.memo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+.memo div{background:#F5F7F3;border-radius:18px;padding:16px 18px}
+.memo b{display:block;font-family:var(--cn);font-size:13.5px;font-weight:800;color:var(--forest);margin-bottom:4px}
+.memo p{font-size:13px;line-height:1.7;color:var(--muted)}
+
+.page-foot{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:8px 6px 0}
+.page-foot img{height:26px;width:auto}
+.page-foot p{font-size:12.5px;color:#73827A;font-family:var(--mono);letter-spacing:.04em}
+
+@media (max-width:1120px){
+  .sheet{padding:28px 22px 40px}
+  .hero{grid-template-columns:1fr;gap:18px}
+  .family-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .swatch-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .neutral-row{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .color-bottom,.type-grid,.app-top{grid-template-columns:1fr}
+  .spec-grid{grid-template-columns:1fr;gap:22px}
+  .spec{padding:0}
+  .spec + .spec{border-left:0;border-top:1px solid var(--line-2);padding-top:22px}
+  .bg-chips{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .rules{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .files-grid{grid-template-columns:1fr}
+  .memo{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .hero h1{font-size:34px}
+  .card{padding:22px 18px}
+  .sec-tag{display:none}
+  .compare{grid-template-columns:1fr}
+  .compare-arrow{transform:rotate(90deg);height:34px}
+  .notes3,.dont-grid,.family-top{grid-template-columns:1fr}
+  .meaning{grid-template-columns:1fr;gap:14px}
+  .meaning div{border-left:0;padding:0 18px}
+  .c-grid{grid-template-columns:1fr}
+  .bg-chips{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dont-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<main class="sheet">
+
+  <div class="topline">
+    <img src="logo.svg" alt="Sekai PetPlant">
+    <div class="topline-meta">BRAND SHEET · V1.0 · 2026.12.31</div>
+  </div>
+
+  <header class="hero">
+    <div>
+      <p class="kicker">DIRECTION <b>03</b> · 已选定 · 正式品牌样式</p>
+      <h1>一株会照顾宠物的小芽，<br>长成了 <span class="hl">SP 猫爪芽</span>。</h1>
+    </div>
+    <div class="hero-side">
+      <p>你选了 03。这一页把概念稿重画成正式 SVG，并收齐配色、字体、用法和两张应用样例——以后做图、做页面，都照这一页来。</p>
+      <div class="tagrow">
+        <span>Logo 全套 SVG</span><span>图标 PNG</span><span>配色与字体</span><span>2 张应用样例</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- 01 概念 → 正式 -->
+  <section class="card" id="s01">
+    <div class="sec-head">
+      <div class="sec-no">01</div>
+      <div>
+        <h2>概念 → 正式</h2>
+        <p>形状和颜色对得上，顺手把概念稿里三处不够干净的地方修掉，再全部转成可缩放的矢量路径。</p>
+      </div>
+      <span class="sec-tag">SAME IDEA, CLEANER CRAFT</span>
+    </div>
+
+    <div class="compare">
+      <figure class="compare-item">
+        <figcaption><span class="cap-no">概念稿</span>方向/03-SP猫爪芽-浅底.svg</figcaption>
+        <div class="compare-canvas old"><img src="方向/03-SP猫爪芽-浅底.svg" alt="概念稿：SP 猫爪芽浅底"></div>
+      </figure>
+      <div class="compare-arrow">→</div>
+      <figure class="compare-item">
+        <figcaption><span class="cap-no new">正式稿</span>logo.svg · 445 × 168</figcaption>
+        <div class="compare-canvas new"><img src="logo.svg" alt="正式稿：Sekai PetPlant 浅底标准标志"></div>
+      </figure>
+    </div>
+
+    <div class="notes3">
+      <div class="note">
+        <strong>01 · 符号重排</strong>
+        <p>P 的圆肚加宽，爪印完整收进爪垫、不再压到白描边；图标居中等比适配，四周留出约 20% 呼吸位，不再贴边裁切。</p>
+      </div>
+      <div class="note">
+        <strong>02 · 字标转轮廓</strong>
+        <p>Sekai / PetPlant 改用 Fredoka 重绘，并全部转成轮廓路径（<code>path</code>）。换设备、没装字体也不会跑版。</p>
+      </div>
+      <div class="note">
+        <strong>03 · 颜色锁定</strong>
+        <p>深林绿 <code>#143F31</code>、新芽绿 <code>#B7E59A</code>（浅底叶片用 <code>#9BC77E</code>），色值写进规范，不再临时挑颜色。</p>
+      </div>
+    </div>
+
+    <div class="meaning">
+      <div><b>S · 卷起的猫尾</b><span>尾梢冒出一片嫩芽，宠物和植物在同一个笔画里。</span></div>
+      <div><b>P · 浅绿的爪垫</b><span>圆肚里藏着一枚小爪印，缩到 32px 仍然认得出来。</span></div>
+      <div><b>SP · 品牌暗号</b><span>同时是 Sekai PetPlant 的缩写，天生适合做 App 图标。</span></div>
+    </div>
+  </section>
+
+  <!-- 02 Logo 家族 -->
+  <section class="card" id="s02">
+    <div class="sec-head">
+      <div class="sec-no">02</div>
+      <div>
+        <h2>Logo 家族</h2>
+        <p>六个矢量文件覆盖浅底、深底、单色印刷、透明符号和 App 图标，另附 4 个尺寸的图标 PNG。</p>
+      </div>
+      <span class="sec-tag">LOGO FAMILY</span>
+    </div>
+
+    <div class="family-top">
+      <figure class="tile">
+        <div class="tile-head"><strong>浅底标准版</strong><code>logo.svg</code></div>
+        <div class="tile-art"><img class="lock" src="logo.svg" alt="logo.svg"></div>
+        <figcaption>浅底、透明背景。纸白、画布、纯白、柔绿等浅底首选。</figcaption>
+      </figure>
+      <figure class="tile">
+        <div class="tile-head"><strong>深底版</strong><code>logo-dark.svg</code></div>
+        <div class="tile-art dark"><img class="lock" src="logo-dark.svg" alt="logo-dark.svg"></div>
+        <figcaption>深林绿、墨色等深底使用，透明背景；暖白字配新芽绿。</figcaption>
+      </figure>
+    </div>
+
+    <div class="family-grid">
+      <figure class="tile">
+        <div class="tile-head"><strong>单色版</strong><code>logo-mono.svg</code></div>
+        <div class="tile-art"><img class="lock small" src="logo-mono.svg" alt="logo-mono.svg"></div>
+        <figcaption>单色深林绿、爪印镂空，用于单色印刷、印章和烫印。</figcaption>
+      </figure>
+      <figure class="tile">
+        <div class="tile-head"><strong>单色反白</strong><code>logo-mono-dark.svg</code></div>
+        <div class="tile-art brand"><img class="lock small" src="logo-mono-dark.svg" alt="logo-mono-dark.svg"></div>
+        <figcaption>单色暖白、透明底，用于品牌绿底或深色照片上的反白。</figcaption>
+      </figure>
+      <figure class="tile">
+        <div class="tile-head"><strong>透明符号</strong><code>logo-glyph.svg</code></div>
+        <div class="tile-art">
+          <div class="glyph-split">
+            <div class="gl"><img src="logo-glyph.svg" alt="logo-glyph.svg"></div>
+            <div class="gd"><img src="logo-glyph-dark.svg" alt="logo-glyph-dark.svg"></div>
+          </div>
+        </div>
+        <figcaption>只保留 SP 符号，浅底与深底各一版：<code>logo-glyph.svg</code>、<code>logo-glyph-dark.svg</code>。</figcaption>
+      </figure>
+      <figure class="tile">
+        <div class="tile-head"><strong>应用图标</strong><code>logo-icon.svg</code></div>
+        <div class="tile-art">
+          <div class="icon-show">
+            <img class="big" src="logo-icon.svg" alt="logo-icon.svg">
+            <img class="mid" src="icon-180.png" alt="icon-180.png">
+            <img class="sml" src="icon-32.png" alt="icon-32.png">
+          </div>
+        </div>
+        <figcaption>64 圆角方块；PNG 有 32 / 180 / 512 / 1024 四个尺寸。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 03 构造 / 留白 / 最小尺寸 -->
+  <section class="card" id="s03">
+    <div class="sec-head">
+      <div class="sec-no">03</div>
+      <div>
+        <h2>构造、留白与最小尺寸</h2>
+        <p>放 Logo 时，先量这三件事：四周留多少空、最小能缩到多小、图标里图形占多大。</p>
+      </div>
+      <span class="sec-tag">SPACING &amp; SIZE</span>
+    </div>
+
+    <div class="spec-grid">
+      <div class="spec">
+        <h3>图标构造</h3>
+        <div class="spec-sub">64 × 64 网格</div>
+        <div class="stage">
+          <div class="construct">
+            <img src="logo-icon.svg" alt="图标构造">
+            <div class="guide"></div>
+            <div class="vline"></div>
+            <div class="hline"></div>
+          </div>
+        </div>
+        <p class="spec-foot">圆角 <b>16 / 64（25%）</b>；符号居中，高 <b>51 / 64（约 80%）</b>，左右留白约 11%、上下约 10%。</p>
+      </div>
+      <div class="spec">
+        <h3>安全留白</h3>
+        <div class="spec-sub">x = 标志高度 ÷ 4</div>
+        <div class="clearstage">
+          <div class="clearspace">
+            <span class="x-tag x-top">x</span>
+            <span class="x-tag x-left">x</span>
+            <img src="logo.svg" alt="安全留白示意">
+          </div>
+        </div>
+        <p class="spec-foot">四周至少留出 <b>x = 标志高度 ÷ 4</b> 的空白；图标四周同样至少留出 <b>图标宽度 ÷ 4</b>，不贴边、不被文字压住。</p>
+      </div>
+      <div class="spec">
+        <h3>最小尺寸</h3>
+        <div class="spec-sub">数字屏 / 印刷</div>
+        <div class="minsize">
+          <div class="minrow">
+            <img class="log-min" src="logo.svg" alt="120px 横向标志">
+            <div class="lbl"><b>≥ 120px 宽</b>横版标志</div>
+          </div>
+          <div class="minrow">
+            <div class="ic-wrap">
+              <img src="logo-icon.svg" width="48" height="48" alt="48px 图标">
+              <img src="icon-32.png" width="32" height="32" alt="32px 图标">
+              <img src="icon-32.png" width="24" height="24" alt="24px 图标">
+            </div>
+            <div class="lbl"><b>≥ 24px 图标</b>48 / 32 / 24</div>
+          </div>
+          <p class="spec-foot" style="margin-top:0">印刷建议：横版宽 <b>≥ 32mm</b>，图标 <b>≥ 8mm</b>。小于 24px 请只保留图标，不要放横版字标。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 颜色 -->
+  <section class="card" id="s04">
+    <div class="sec-head">
+      <div class="sec-no">04</div>
+      <div>
+        <h2>颜色</h2>
+        <p>沿用产品内的绿色体系：深林绿压场、品牌绿负责行动、新芽绿带来生长感，陶土棕只做小面积暖色点缀。</p>
+      </div>
+      <span class="sec-tag">COLOR</span>
+    </div>
+
+    <div class="swatch-row">
+      <div class="swatch">
+        <div class="chip" style="background:#143F31;color:#FDFDF9">
+          <span class="role" style="background:rgba(253,253,249,.16);color:#FDFDF9">主色</span>
+          <span class="hex">#143F31</span>
+        </div>
+        <div class="meta">
+          <strong>深林绿</strong>
+          <p>标志主体、标题、深色底与页尾。想稳、想有分量，就用它。</p>
+          <span class="cr">对纸白 11.54 : 1 · AAA</span>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#1F7A4D;color:#FDFDF9">
+          <span class="role" style="background:rgba(253,253,249,.18);color:#FDFDF9">行动色</span>
+          <span class="hex">#1F7A4D</span>
+        </div>
+        <div class="meta">
+          <strong>品牌绿</strong>
+          <p>主按钮、链接、选中态等需要被点的地方。一屏只留一个主行动。</p>
+          <span class="cr">暖白字 5.21 : 1 · AA</span>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#B7E59A;color:#143F31">
+          <span class="role" style="background:rgba(20,63,49,.10);color:#143F31">辅助色</span>
+          <span class="hex">#B7E59A</span>
+          <span class="split"><i style="background:#B7E59A" title="新芽绿 #B7E59A"></i><i style="background:#9BC77E" title="嫩叶绿 #9BC77E"></i></span>
+        </div>
+        <div class="meta">
+          <strong>新芽绿 <span style="font-weight:400;font-size:12px;color:#5F6F66">/ 浅阶 嫩叶绿 #9BC77E</span></strong>
+          <p>爪垫、深底叶片、高亮标签底。#9BC77E 只用于浅底叶片等图形填充，不作文字。</p>
+          <span class="cr">深林绿底上 8.23 : 1 · AAA</span>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#B97636;color:#FDFDF9">
+          <span class="role" style="background:rgba(253,253,249,.18);color:#FDFDF9">点缀 · ≤ 5%</span>
+          <span class="hex">#B97636</span>
+        </div>
+        <div class="meta">
+          <strong>陶土棕</strong>
+          <p>提醒、暖色标签、插画小面积点缀。不要大面积铺，也不用于正文。</p>
+          <span class="cr">对纸白 3.61 : 1 · 仅图形/大字</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="neutral-row">
+      <div class="neutral">
+        <div class="chip" style="background:#17251F;color:#FDFDF9"><span>#17251F</span></div>
+        <div class="meta"><strong>墨</strong><p>正文、表格文字，对纸白 15.59 : 1</p></div>
+      </div>
+      <div class="neutral">
+        <div class="chip" style="background:#5F6F66;color:#FDFDF9"><span>#5F6F66</span></div>
+        <div class="meta"><strong>次级文字</strong><p>说明、注释；对纸白 5.21 : 1</p></div>
+      </div>
+      <div class="neutral">
+        <div class="chip" style="background:#D4DDD5;color:#143F31"><span>#D4DDD5</span></div>
+        <div class="meta"><strong>描边</strong><p>分割线、卡片描边，不承载文字</p></div>
+      </div>
+      <div class="neutral">
+        <div class="chip" style="background:#FDFDF9;color:#143F31;border-bottom:1px solid #E3E8E1"><span>#FDFDF9</span></div>
+        <div class="meta"><strong>纸白</strong><p>卡片、浅底与暖白反白字</p></div>
+      </div>
+      <div class="neutral">
+        <div class="chip" style="background:#EEF0EA;color:#143F31;border-bottom:1px solid #E3E8E1"><span>#EEF0EA</span></div>
+        <div class="meta"><strong>画布</strong><p>页面底色、大片留白</p></div>
+      </div>
+    </div>
+
+    <div class="color-bottom">
+      <div class="ratio-box">
+        <h3>用色比例</h3>
+        <div class="ratio-bar">
+          <i style="width:70%;background:#FDFDF9"></i>
+          <i style="width:20%;background:#143F31"></i>
+          <i style="width:7%;background:#B7E59A"></i>
+          <i style="width:3%;background:#B97636"></i>
+        </div>
+        <div class="ratio-legend">
+          <div><i style="background:#FDFDF9"></i>暖白 / 画布<b>约 70%</b></div>
+          <div><i style="background:#143F31"></i>深林绿<b>约 20%</b></div>
+          <div><i style="background:#B7E59A"></i>新芽绿<b>约 7%</b></div>
+          <div><i style="background:#B97636"></i>陶土棕<b>≤ 3%</b></div>
+        </div>
+        <p class="ratio-note">整体以暖白和画布为主，深林绿只负责结构；新芽绿与陶土棕都是“少即是多”。</p>
+      </div>
+      <div class="contrast-box">
+        <h3>文字对比度核对（WCAG 2.1）</h3>
+        <div class="c-grid">
+          <div class="c-row"><span class="pair"><i style="background:#FDFDF9"></i><i style="background:#17251F"></i></span><span class="name">正文 · 墨 on 纸白</span><span class="ratio">15.59</span><span class="badge aaa">AAA</span></div>
+          <div class="c-row"><span class="pair"><i style="background:#FDFDF9"></i><i style="background:#143F31"></i></span><span class="name">标题 · 深林绿 on 纸白</span><span class="ratio">11.54</span><span class="badge aaa">AAA</span></div>
+          <div class="c-row"><span class="pair"><i style="background:#FDFDF9"></i><i style="background:#5F6F66"></i></span><span class="name">次级文字 on 纸白</span><span class="ratio">5.21</span><span class="badge aa">AA</span></div>
+          <div class="c-row"><span class="pair"><i style="background:#EEF0EA"></i><i style="background:#5F6F66"></i></span><span class="name">次级文字 on 画布</span><span class="ratio">4.63</span><span class="badge aa">AA</span></div>
+          <div class="c-row"><span class="pair"><i style="background:#1F7A4D"></i><i style="background:#FDFDF9"></i></span><span class="name">主按钮字 · 暖白 on 品牌绿</span><span class="ratio">5.21</span><span class="badge aa">AA</span></div>
+          <div class="c-row"><span class="pair"><i style="background:#143F31"></i><i style="background:#FDFDF9"></i></span><span class="name">深底反白 on 深林绿</span><span class="ratio">11.54</span><span class="badge aaa">AAA</span></div>
+          <div class="c-row"><span class="pair"><i style="background:#143F31"></i><i style="background:#BFD2C6"></i></span><span class="name">深底次级 on 深林绿</span><span class="ratio">7.42</span><span class="badge aaa">AAA</span></div>
+          <div class="c-row"><span class="pair"><i style="background:#FDFDF9"></i><i style="background:#B97636"></i></span><span class="name">陶土棕 on 纸白</span><span class="ratio">3.61</span><span class="badge note">仅图形/大字</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 字体 -->
+  <section class="card" id="s05">
+    <div class="sec-head">
+      <div class="sec-no">05</div>
+      <div>
+        <h2>字体</h2>
+        <p>英文圆、中文稳：Fredoka 负责品牌感，Nunito 负责正文，Noto Sans SC 负责所有中文。三款都是开源字体，可商用。</p>
+      </div>
+      <span class="sec-tag">TYPOGRAPHY</span>
+    </div>
+
+    <div class="type-grid">
+      <div class="type-specimen">
+        <div class="specimen-big">PetPlant <span>世宠绿护</span></div>
+        <div class="specimen-mid">拍一张照，把宠物和绿植照顾好。</div>
+        <p class="specimen-body">每天一张照，记下它的状态，也记下你的照顾。AI 识图诊断、护理档案、智能提醒，在一个地方完成。</p>
+        <div class="specimen-latin">Aa Bb Cc · 0123456789 · sekaipetplant.com</div>
+      </div>
+
+      <table class="type-table">
+        <thead>
+          <tr><th>用途</th><th>字体</th><th>字重</th><th>授权</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>品牌字标</td><td><span class="fname">Fredoka</span>（已转轮廓）</td><td>600 / 700</td><td><span class="lic">SIL OFL 1.1</span></td></tr>
+          <tr><td>西文标题 · 数字</td><td><span class="fname">Fredoka</span></td><td>600 / 700</td><td><span class="lic">SIL OFL 1.1</span></td></tr>
+          <tr><td>中文标题</td><td><span class="fname cn">Noto Sans SC</span> 思源黑体</td><td>700 / 800</td><td><span class="lic">SIL OFL 1.1</span></td></tr>
+          <tr><td>西文正文</td><td><span class="fname">Nunito</span></td><td>400 / 600 / 700</td><td><span class="lic">SIL OFL 1.1</span></td></tr>
+          <tr><td>中文正文</td><td><span class="fname cn">Noto Sans SC</span> 思源黑体</td><td>400 / 500</td><td><span class="lic">SIL OFL 1.1</span></td></tr>
+          <tr><td>系统回退</td><td>PingFang SC · Microsoft YaHei · Segoe UI</td><td>—</td><td><span class="lic sys">系统自带</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="type-note"><b>授权与用法：</b>Fredoka、Nunito、Noto Sans SC 均为 SIL Open Font License 1.1，可免费商用、可嵌入网页与 App（建议只引入用到的字重与字符子集）。<b>品牌字标不要用系统字体重新打字</b>——Arial Rounded MT Bold 等是商业字体，不允许随品牌文件分发；要用字标时直接用 <code>logo.svg</code> 或 <code>logo-dark.svg</code>。</p>
+  </section>
+
+  <!-- 06 怎么用 -->
+  <section class="card" id="s06">
+    <div class="sec-head">
+      <div class="sec-no">06</div>
+      <div>
+        <h2>怎么用，别怎么用</h2>
+        <p>底色只有这几种，留白和最小尺寸守住；下面六个错误示例，看到就改回来。</p>
+      </div>
+      <span class="sec-tag">DO &amp; DON'T</span>
+    </div>
+
+    <div class="subhead"><span class="dot-ok"></span><h3>可以用的底色</h3></div>
+    <div class="bg-chips">
+      <div class="bg-chip"><div class="mini" style="background:#FDFDF9"><img src="logo.svg" alt=""></div><div class="cap"><strong>纸白</strong><span>#FDFDF9</span></div></div>
+      <div class="bg-chip"><div class="mini" style="background:#EEF0EA"><img src="logo.svg" alt=""></div><div class="cap"><strong>画布</strong><span>#EEF0EA</span></div></div>
+      <div class="bg-chip"><div class="mini" style="background:#FFFFFF"><img src="logo.svg" alt=""></div><div class="cap"><strong>纯白</strong><span>#FFFFFF</span></div></div>
+      <div class="bg-chip"><div class="mini" style="background:#E8F1EA"><img src="logo.svg" alt=""></div><div class="cap"><strong>柔绿</strong><span>#E8F1EA</span></div></div>
+      <div class="bg-chip"><div class="mini" style="background:#143F31"><img src="logo-dark.svg" alt=""></div><div class="cap"><strong>深林绿</strong><span>#143F31</span></div></div>
+      <div class="bg-chip"><div class="mini" style="background:#17251F"><img src="logo-dark.svg" alt=""></div><div class="cap"><strong>墨</strong><span>#17251F</span></div></div>
+      <div class="bg-chip"><div class="mini" style="background:#1F7A4D"><img src="logo-mono-dark.svg" alt=""></div><div class="cap"><strong>品牌绿</strong><span>#1F7A4D</span></div></div>
+    </div>
+
+    <div class="rules">
+      <div class="rule"><span class="rn">1</span><span><b>留白</b>四周 ≥ 标志高度 ÷ 4，任何文字、边框都不进入留白区。</span></div>
+      <div class="rule"><span class="rn">2</span><span><b>尺寸</b>横版 ≥ 120px 宽；图标 ≥ 24px。再小只保留图标。</span></div>
+      <div class="rule"><span class="rn">3</span><span><b>底色</b>浅底用标准版，深底用深底版，单色印刷用单色版。</span></div>
+      <div class="rule"><span class="rn">4</span><span><b>比例</b>只等比缩放，不改宽高比，不拆开符号与字标。</span></div>
+    </div>
+
+    <div class="subhead"><span class="dot-no"></span><h3>不要这样用</h3></div>
+    <div class="dont-grid">
+      <figure class="dont">
+        <div class="badstage"><img class="stretch" src="logo.svg" alt="错误：拉伸"></div>
+        <figcaption><i>✕</i>拉伸、压扁、改比例</figcaption>
+      </figure>
+      <figure class="dont">
+        <div class="badstage"><img class="rot" src="logo.svg" alt="错误：旋转"></div>
+        <figcaption><i>✕</i>旋转、斜放、做立体</figcaption>
+      </figure>
+      <figure class="dont">
+        <div class="badstage"><img src="_src/wrong-color.svg" alt="错误：随意换色"></div>
+        <figcaption><i>✕</i>换成规范以外的颜色</figcaption>
+      </figure>
+      <figure class="dont">
+        <div class="badstage"><img class="glow" src="logo.svg" alt="错误：阴影发光"></div>
+        <figcaption><i>✕</i>加描边、阴影、发光、渐变</figcaption>
+      </figure>
+      <figure class="dont">
+        <div class="badstage chaos"><img src="logo.svg" alt="错误：杂乱背景"></div>
+        <figcaption><i>✕</i>放在杂乱或低对比的背景上</figcaption>
+      </figure>
+      <figure class="dont">
+        <div class="badstage retype"><img src="logo-glyph.svg" alt=""><span class="serif">Sekai<br>PetPlant</span></div>
+        <figcaption><i>✕</i>拆开重组、用别的字体重打字标</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 07 应用样例 -->
+  <section class="card" id="s07">
+    <div class="sec-head">
+      <div class="sec-no">07</div>
+      <div>
+        <h2>应用样例</h2>
+        <p>拿这张新 Logo 试了两个真实场景：一张社媒方图、一个官网首页页头。</p>
+      </div>
+      <span class="sec-tag">IN USE</span>
+    </div>
+
+    <div class="app-top">
+      <div class="app-social">
+        <img src="应用/社媒图-1080.png" alt="社媒方图 1080 × 1080">
+      </div>
+      <div class="app-copy">
+        <div class="app-kicker">SOCIAL POST · 1080 × 1080</div>
+        <h3>第一张品牌图，先让人记住「SP 猫爪芽」。</h3>
+        <p>纸白底上放一枚深林绿大圆，让符号当主角；标题只用一句话说清能做什么（拍一张照，把宠物和绿植照顾好），底部留网址。配色控制在暖白、深林绿和新芽绿三色。</p>
+        <div class="app-points">
+          <span>暖白 + 深林绿 + 新芽绿</span><span>思源黑体 800 标题</span><span>符号 306px 居中于圆内</span><span>直接可发朋友圈 / 小红书</span>
+        </div>
+        <div class="app-files">
+          <span>文件：<code>应用/社媒图-1080.png</code></span><span>源文件：<code>应用/社媒图-1080.html</code></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="app-bottom">
+      <div class="app-cap">
+        <h3>官网页头 · 1440 × 96</h3>
+        <p>和官网首页改版稿同一套变量：画布 #F4F4EE、深林绿 52px 高 Logo、品牌绿胶囊主按钮。</p>
+      </div>
+      <div class="browser">
+        <div class="browser-bar"><i></i><i></i><i></i><div class="url">sekaipetplant.com</div></div>
+        <img src="应用/网页页头-1440.png" alt="官网页头 1440 × 96">
+      </div>
+      <div class="app-files">
+        <span>文件：<code>应用/网页页头-1440.png</code></span><span>源文件：<code>应用/网页页头-1440.html</code></span><span>规格：<code>logo.svg</code> 高 52px · 导航 16px · 主按钮 48px 高、999 圆角</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 文件清单 -->
+  <section class="card" id="s08">
+    <div class="sec-head">
+      <div class="sec-no">08</div>
+      <div>
+        <h2>文件清单与备忘</h2>
+        <p>这一套放在 <code>设计/品牌/</code> 根目录，双击 <code>品牌样式.html</code> 就能离线打开本页。</p>
+      </div>
+      <span class="sec-tag">FILES</span>
+    </div>
+
+    <div class="files-grid">
+      <div>
+        <div class="frow"><code>logo.svg</code><span>浅底标准横版标志，透明底（445 × 168）</span></div>
+        <div class="frow"><code>logo-dark.svg</code><span>深底版，透明底，用于深色背景</span></div>
+        <div class="frow"><code>logo-mono.svg</code><span>单色深林绿，爪印镂空，用于单色印刷 / 印章</span></div>
+        <div class="frow"><code>logo-mono-dark.svg</code><span>单色暖白，用于品牌绿或深色底上的反白</span></div>
+        <div class="frow"><code>logo-icon.svg</code><span>64 × 64 应用图标源文件（圆角 16）</span></div>
+        <div class="frow"><code>logo-glyph.svg</code><span>透明底符号（浅底）；<code>logo-glyph-dark.svg</code> 为深底用</span></div>
+      </div>
+      <div>
+        <div class="frow"><code>icon-32/180/512/1024.png</code><span>透明圆角 PNG 图标；180 主屏、512 头像 / 商店、1024 可缩放</span></div>
+        <div class="frow"><code>品牌样式.html</code><span>本页，离线自包含（字体已内嵌）</span></div>
+        <div class="frow"><code>品牌规范.md</code><span>色值、字体、用法和文件清单的文字版</span></div>
+        <div class="frow"><code>应用/社媒图-1080.png</code><span>社媒方图成品（另附同名 HTML 源文件）</span></div>
+        <div class="frow"><code>应用/网页页头-1440.png</code><span>官网页头成品（另附同名 HTML 源文件）</span></div>
+        <div class="frow"><code>_src/</code><span>构建脚本、Fredoka / Nunito 字体源文件（OFL）与过程稿</span></div>
+        <div class="frow"><code>方向/</code><span>三个方向的概念稿存档（含 Logo方向概念页.png）</span></div>
+      </div>
+    </div>
+
+    <div class="memo">
+      <div>
+        <b>商标提醒</b>
+        <p>选定前做过按名称与图形的简单公开检索，没看到同名的 Sekai PetPlant 标识；但「Sekai」被多个无关项目使用，猫、嫩芽、爪印也是常见母题。正式启用前仍需做完整商标近似与视觉查重，这一页不能代替注册审查。</p>
+      </div>
+      <div>
+        <b>已记入笔记</b>
+        <p>主色 #143F31、行动色 #1F7A4D、辅助 #B7E59A / #9BC77E、点缀 #B97636，纸白 #FDFDF9、画布 #EEF0EA、墨 #17251F、次级 #5F6F66、描边 #D4DDD5；字体 Fredoka / Nunito / Noto Sans SC（均为 SIL OFL 1.1）。之后做图、做页面默认照这套来。</p>
+      </div>
+      <div>
+        <b>还可以继续</b>
+        <p>可以基于 <code>logo.svg</code> 出 App 启动图、印章贴纸、社媒头像（直接用 <code>icon-512.png</code>）；官网首页改版稿的页头标记也建议替换成新 Logo，需要我就换。</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="page-foot">
+    <img src="logo.svg" alt="Sekai PetPlant">
+    <p>SEKAI PETPLANT · BRAND SHEET V1.0 · 2026-12-31 · 设计</p>
+  </div>
+
+</main>
+</body>
+</html>

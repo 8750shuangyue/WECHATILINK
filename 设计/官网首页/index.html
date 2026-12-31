@@ -1,0 +1,2510 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sekai PetPlant 世宠绿护：一站式 AI 宠物与绿植护理助手，支持拍照识别、护理档案、智能提醒与 AI 对话。">
+  <title>Sekai PetPlant｜宠物与绿植 AI 护理助手</title>
+  <style>
+    :root {
+      --canvas: #f4f4ee;
+      --paper: #fdfdf9;
+      --paper-2: #eef3ed;
+      --ink: #17251f;
+      --ink-2: #516259;
+      --ink-3: #5f6f66;
+      --brand: #1f7a4d;
+      --brand-dark: #143f31;
+      --brand-deep: #0f3126;
+      --brand-soft: #dfece2;
+      --lime: #d5efb5;
+      --accent: #b97636;
+      --accent-soft: #f4e7d8;
+      --line: #dce3dc;
+      --line-strong: #c6d3ca;
+      --white: #ffffff;
+      --radius-sm: 12px;
+      --radius-md: 20px;
+      --radius-lg: 32px;
+      --shadow: 0 18px 48px rgba(18, 48, 36, 0.12);
+      --font: "Inter", "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      --content: 1240px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 88px;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--canvas);
+      font-family: var(--font);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body.menu-open {
+      overflow: hidden;
+    }
+
+    img,
+    svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    summary {
+      font: inherit;
+    }
+
+    ::selection {
+      color: var(--brand-deep);
+      background: var(--lime);
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      z-index: 100;
+      padding: 10px 14px;
+      color: var(--white);
+      background: var(--brand-deep);
+      border-radius: 10px;
+      transform: translateY(-160%);
+      transition: transform 0.18s ease;
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    .wrap {
+      width: min(calc(100% - 48px), var(--content));
+      margin-inline: auto;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: #f4f4ee;
+      border-bottom: 1px solid rgba(198, 211, 202, 0.72);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      min-height: 74px;
+      gap: 30px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      flex: 0 0 auto;
+      gap: 11px;
+      line-height: 1;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      flex: 0 0 auto;
+    }
+
+    .brand-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .brand-copy strong {
+      font-size: 17px;
+      font-weight: 750;
+      letter-spacing: -0.025em;
+    }
+
+    .brand-copy small {
+      color: var(--ink-2);
+      font-size: 11px;
+      font-weight: 650;
+      letter-spacing: 0.18em;
+    }
+
+    .desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      margin-left: auto;
+      color: var(--ink-2);
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .desktop-nav a {
+      position: relative;
+      padding: 9px 0;
+    }
+
+    .desktop-nav a::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      bottom: 4px;
+      left: 0;
+      height: 2px;
+      background: var(--brand);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 0.18s ease;
+    }
+
+    .desktop-nav a:hover {
+      color: var(--ink);
+    }
+
+    .desktop-nav a:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-left: 2px;
+    }
+
+    .login-link {
+      padding: 10px 4px;
+      color: var(--ink-2);
+      font-size: 15px;
+      font-weight: 650;
+    }
+
+    .login-link:hover {
+      color: var(--brand);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 50px;
+      padding: 0 22px;
+      color: var(--white);
+      background: var(--brand);
+      border: 1px solid var(--brand);
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .btn:hover {
+      background: var(--brand-dark);
+      border-color: var(--brand-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding-inline: 18px;
+      font-size: 14px;
+    }
+
+    .button-arrow {
+      width: 17px;
+      height: 17px;
+      margin-left: 8px;
+      transition: transform 0.18s ease;
+    }
+
+    .btn:hover .button-arrow {
+      transform: translateX(3px);
+    }
+
+    .menu-button {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      margin-left: 4px;
+      color: var(--ink);
+      background: transparent;
+      border: 1px solid var(--line-strong);
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    .menu-button svg {
+      width: 21px;
+      height: 21px;
+    }
+
+    .mobile-nav {
+      display: none;
+    }
+
+    /* Shared */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0;
+      color: var(--brand);
+      font-size: 13px;
+      font-weight: 750;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 24px;
+      height: 2px;
+      background: var(--brand);
+    }
+
+    .section {
+      padding: 112px 0;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(320px, 0.6fr);
+      gap: 80px;
+      align-items: end;
+      margin-bottom: 52px;
+    }
+
+    .section-head h2,
+    .remember-copy h2,
+    .chat-copy h2,
+    .closing-panel h2 {
+      margin: 14px 0 0;
+      font-size: clamp(36px, 4vw, 54px);
+      line-height: 1.15;
+      letter-spacing: -0.045em;
+      text-wrap: balance;
+    }
+
+    .section-head > p {
+      margin: 0;
+      color: var(--ink-2);
+      font-size: 17px;
+      line-height: 1.8;
+    }
+
+    .surface {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 82px 0 94px;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 40px;
+      right: 5vw;
+      width: 380px;
+      height: 380px;
+      background: var(--brand-soft);
+      border-radius: 50%;
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(460px, 0.86fr);
+      gap: 76px;
+      align-items: center;
+    }
+
+    .hero-copy {
+      padding: 18px 0 26px;
+    }
+
+    .hero h1 {
+      max-width: 720px;
+      margin: 22px 0 24px;
+      font-size: clamp(48px, 5.8vw, 78px);
+      line-height: 1.07;
+      letter-spacing: -0.06em;
+      text-wrap: balance;
+    }
+
+    .hero h1 span {
+      color: var(--brand);
+    }
+
+    .hero-lead {
+      max-width: 650px;
+      margin: 0;
+      color: var(--ink-2);
+      font-size: 19px;
+      line-height: 1.78;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 22px;
+      margin-top: 34px;
+    }
+
+    .hero-actions .btn {
+      min-height: 56px;
+      padding-inline: 27px;
+      font-size: 16px;
+    }
+
+    .secondary-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 48px;
+      padding: 0 4px;
+      color: var(--ink);
+      border-bottom: 1px solid var(--line-strong);
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .secondary-link:hover {
+      color: var(--brand);
+      border-color: var(--brand);
+    }
+
+    .hero-notes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      margin: 32px 0 0;
+      padding: 0;
+      color: var(--ink-2);
+      font-size: 14px;
+      font-weight: 600;
+      list-style: none;
+    }
+
+    .hero-notes li {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-notes svg {
+      width: 18px;
+      height: 18px;
+      color: var(--brand);
+    }
+
+    .hero-board {
+      position: relative;
+      min-height: 600px;
+      isolation: isolate;
+    }
+
+    .hero-arch {
+      position: absolute;
+      top: 0;
+      right: 14px;
+      bottom: 52px;
+      left: 74px;
+      overflow: hidden;
+      background: var(--brand-soft);
+      border-radius: 280px 280px 38px 38px;
+    }
+
+    .hero-illustration {
+      position: absolute;
+      inset: 40px 16px 32px 36px;
+      width: calc(100% - 52px);
+      height: calc(100% - 72px);
+    }
+
+    .hero-label {
+      position: absolute;
+      top: 235px;
+      right: 0;
+      z-index: 3;
+      padding: 9px 13px;
+      color: var(--brand-deep);
+      background: var(--lime);
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+    }
+
+    .capture-card {
+      position: absolute;
+      top: 35px;
+      left: 0;
+      z-index: 4;
+      width: 226px;
+      padding: 18px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: 0 16px 34px rgba(18, 48, 36, 0.12);
+      transform: rotate(-2deg);
+    }
+
+    .capture-card-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .capture-icon {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      flex: 0 0 auto;
+      place-items: center;
+      color: var(--brand);
+      background: var(--brand-soft);
+      border-radius: 50%;
+    }
+
+    .capture-icon svg {
+      width: 21px;
+      height: 21px;
+    }
+
+    .capture-card small,
+    .plan-card small {
+      display: block;
+      color: var(--ink-3);
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .capture-card strong {
+      display: block;
+      margin-top: 2px;
+      font-size: 16px;
+    }
+
+    .capture-tags {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .capture-tags span {
+      flex: 1;
+      padding: 8px 6px;
+      color: var(--ink-2);
+      background: var(--paper-2);
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .plan-card {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      z-index: 5;
+      width: 345px;
+      padding: 24px;
+      color: var(--white);
+      background: var(--brand-dark);
+      border-radius: 27px;
+      box-shadow: 0 24px 52px rgba(13, 45, 33, 0.24);
+    }
+
+    .plan-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 17px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .plan-card-header strong {
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+
+    .plan-card-header span {
+      color: var(--lime);
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+    }
+
+    .plan-steps {
+      display: grid;
+      gap: 15px;
+      margin: 18px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .plan-steps li {
+      display: grid;
+      grid-template-columns: 32px 1fr;
+      column-gap: 12px;
+      align-items: start;
+    }
+
+    .plan-steps b {
+      display: grid;
+      width: 28px;
+      height: 28px;
+      place-items: center;
+      color: var(--brand-deep);
+      background: var(--lime);
+      border-radius: 50%;
+      font-family: var(--mono);
+      font-size: 11px;
+    }
+
+    .plan-steps span {
+      display: block;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .plan-steps em {
+      display: block;
+      margin-top: 3px;
+      color: rgba(255, 255, 255, 0.66);
+      font-size: 13px;
+      font-style: normal;
+      line-height: 1.55;
+    }
+
+    .visual-note {
+      position: absolute;
+      left: 80px;
+      bottom: 7px;
+      color: var(--ink-3);
+      font-size: 11px;
+      font-weight: 650;
+      letter-spacing: 0.08em;
+    }
+
+    /* Abilities */
+    .abilities {
+      background: var(--paper);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .ability-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(330px, 0.8fr);
+      gap: 24px;
+    }
+
+    .ability-main {
+      position: relative;
+      min-height: 620px;
+      padding: 42px;
+      overflow: hidden;
+      background: var(--brand-soft);
+      border-radius: var(--radius-lg);
+    }
+
+    .ability-index {
+      margin: 0 0 95px;
+      color: var(--brand);
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+    }
+
+    .ability-main h3,
+    .ability-small h3 {
+      margin: 0;
+      letter-spacing: -0.035em;
+      text-wrap: balance;
+    }
+
+    .ability-main h3 {
+      max-width: 500px;
+      font-size: clamp(31px, 3vw, 44px);
+      line-height: 1.18;
+    }
+
+    .ability-main > p:last-of-type,
+    .ability-small p {
+      color: var(--ink-2);
+    }
+
+    .ability-main > p:last-of-type {
+      max-width: 540px;
+      margin: 18px 0 0;
+      font-size: 17px;
+      line-height: 1.75;
+    }
+
+    .scan-stage {
+      position: absolute;
+      right: 34px;
+      bottom: 28px;
+      display: grid;
+      width: 290px;
+      height: 175px;
+      place-items: center;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 25px;
+      box-shadow: 0 17px 35px rgba(18, 48, 36, 0.1);
+    }
+
+    .scan-stage::before,
+    .scan-stage::after {
+      content: "";
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      border-color: var(--brand);
+      border-style: solid;
+    }
+
+    .scan-stage::before {
+      top: 20px;
+      left: 20px;
+      border-width: 2px 0 0 2px;
+      border-radius: 8px 0 0;
+    }
+
+    .scan-stage::after {
+      right: 20px;
+      bottom: 20px;
+      border-width: 0 2px 2px 0;
+      border-radius: 0 0 8px;
+    }
+
+    .scan-plant {
+      width: 125px;
+      height: 125px;
+    }
+
+    .scan-result {
+      position: absolute;
+      right: -1px;
+      bottom: 22px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      color: var(--white);
+      background: var(--brand);
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 750;
+      box-shadow: 0 8px 18px rgba(31, 122, 77, 0.2);
+    }
+
+    .scan-result svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .ability-stack {
+      display: grid;
+      gap: 24px;
+    }
+
+    .ability-small {
+      display: grid;
+      grid-template-columns: 58px 1fr;
+      gap: 20px;
+      align-items: start;
+      min-height: 0;
+      padding: 33px;
+      background: var(--canvas);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+    }
+
+    .ability-small:last-child {
+      color: var(--white);
+      background: var(--brand-dark);
+      border-color: var(--brand-dark);
+    }
+
+    .icon-box {
+      display: grid;
+      width: 56px;
+      height: 56px;
+      place-items: center;
+      color: var(--brand);
+      background: var(--brand-soft);
+      border-radius: 18px;
+    }
+
+    .ability-small:last-child .icon-box {
+      color: var(--lime);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .icon-box svg {
+      width: 27px;
+      height: 27px;
+    }
+
+    .ability-small .small-index {
+      margin: 0 0 11px;
+      color: var(--ink-3);
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+    }
+
+    .ability-small:last-child .small-index {
+      color: rgba(255, 255, 255, 0.55);
+    }
+
+    .ability-small h3 {
+      font-size: 25px;
+      line-height: 1.3;
+    }
+
+    .ability-small p {
+      margin: 13px 0 0;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    .ability-small:last-child p {
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    /* Remember / records */
+    .remember {
+      padding: 116px 0;
+    }
+
+    .remember-grid {
+      display: grid;
+      grid-template-columns: minmax(320px, 0.75fr) minmax(0, 1.05fr);
+      gap: 80px;
+      align-items: center;
+    }
+
+    .remember-copy > p:not(.eyebrow) {
+      max-width: 520px;
+      margin: 22px 0 0;
+      color: var(--ink-2);
+      font-size: 17px;
+      line-height: 1.8;
+    }
+
+    .feature-list {
+      display: grid;
+      gap: 0;
+      margin: 35px 0 0;
+      padding: 0;
+      border-top: 1px solid var(--line-strong);
+      list-style: none;
+    }
+
+    .feature-list li {
+      display: grid;
+      grid-template-columns: 22px 1fr;
+      gap: 14px;
+      align-items: start;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .feature-list svg {
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      color: var(--brand);
+    }
+
+    .feature-list strong {
+      display: block;
+      font-size: 16px;
+    }
+
+    .feature-list span {
+      display: block;
+      margin-top: 3px;
+      color: var(--ink-2);
+      font-size: 15px;
+    }
+
+    .record-board {
+      padding: 28px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 34px;
+      box-shadow: var(--shadow);
+      transform: rotate(1.25deg);
+    }
+
+    .record-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 4px 4px 22px;
+    }
+
+    .record-topbar strong {
+      font-size: 18px;
+      letter-spacing: -0.025em;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 11px;
+      color: var(--brand-dark);
+      background: var(--brand-soft);
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 750;
+    }
+
+    .status-pill::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      background: var(--brand);
+      border-radius: 50%;
+    }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .profile-tile {
+      padding: 20px;
+      background: var(--paper-2);
+      border-radius: 21px;
+    }
+
+    .profile-tile svg {
+      width: 29px;
+      height: 29px;
+      margin-bottom: 29px;
+      color: var(--brand);
+    }
+
+    .profile-tile:last-child svg {
+      color: var(--accent);
+    }
+
+    .profile-tile strong {
+      display: block;
+      font-size: 16px;
+    }
+
+    .profile-tile span {
+      display: block;
+      margin-top: 5px;
+      color: var(--ink-2);
+      font-size: 13px;
+    }
+
+    .reminder-panel {
+      margin-top: 12px;
+      padding: 22px;
+      color: var(--white);
+      background: var(--brand-dark);
+      border-radius: 23px;
+    }
+
+    .reminder-panel h3 {
+      margin: 0 0 15px;
+      font-size: 16px;
+    }
+
+    .reminder-list {
+      display: grid;
+      gap: 9px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .reminder-list li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 13px 15px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 13px;
+      font-size: 14px;
+    }
+
+    .reminder-list span {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 650;
+    }
+
+    .reminder-list span::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      background: var(--lime);
+      border-radius: 50%;
+    }
+
+    .reminder-list em {
+      color: rgba(255, 255, 255, 0.55);
+      font-size: 12px;
+      font-style: normal;
+    }
+
+    /* Chat */
+    .chat-section {
+      padding: 0 0 112px;
+    }
+
+    .chat-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 0.88fr) minmax(390px, 0.82fr);
+      gap: 72px;
+      align-items: center;
+      padding: 66px;
+      overflow: hidden;
+      color: var(--white);
+      background: var(--brand-deep);
+      border-radius: 38px;
+    }
+
+    .chat-copy .eyebrow {
+      color: var(--lime);
+    }
+
+    .chat-copy .eyebrow::before {
+      background: var(--lime);
+    }
+
+    .chat-copy h2 {
+      max-width: 560px;
+    }
+
+    .chat-copy > p:not(.eyebrow) {
+      max-width: 550px;
+      margin: 23px 0 0;
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 17px;
+      line-height: 1.8;
+    }
+
+    .chat-points {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 28px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .chat-points li {
+      padding: 8px 12px;
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 650;
+    }
+
+    .safety-note {
+      max-width: 540px;
+      margin: 34px 0 0;
+      padding-top: 19px;
+      color: rgba(255, 255, 255, 0.55);
+      border-top: 1px solid rgba(255, 255, 255, 0.13);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .chat-stage {
+      position: relative;
+      padding: 20px;
+      background: #1b5140;
+      border-radius: 32px;
+    }
+
+    .chat-stage::before {
+      content: "界面示意";
+      position: absolute;
+      top: 32px;
+      right: 34px;
+      z-index: 2;
+      color: rgba(255, 255, 255, 0.48);
+      font-size: 10px;
+      font-weight: 750;
+      letter-spacing: 0.1em;
+    }
+
+    .chat-window {
+      padding: 26px;
+      color: var(--ink);
+      background: var(--paper);
+      border-radius: 23px;
+      transform: rotate(1deg);
+    }
+
+    .chat-window-head {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding-bottom: 19px;
+      border-bottom: 1px solid var(--line);
+      font-size: 15px;
+      font-weight: 750;
+    }
+
+    .chat-window-head svg {
+      width: 23px;
+      height: 23px;
+      color: var(--brand);
+    }
+
+    .message {
+      max-width: 86%;
+      margin-top: 16px;
+      padding: 13px 15px;
+      border-radius: 16px;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .message-user {
+      margin-left: auto;
+      color: var(--white);
+      background: var(--brand);
+      border-bottom-right-radius: 5px;
+    }
+
+    .message-ai {
+      color: var(--ink);
+      background: var(--paper-2);
+      border-bottom-left-radius: 5px;
+    }
+
+    .message-ai strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--brand-dark);
+    }
+
+    .message-source {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 10px;
+      color: var(--ink-3);
+      border-top: 1px solid var(--line);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .message-source svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    /* For whom */
+    .for-whom {
+      padding: 0 0 112px;
+    }
+
+    .for-whom-inner {
+      display: grid;
+      grid-template-columns: minmax(260px, 0.65fr) minmax(0, 1.1fr);
+      gap: 70px;
+      align-items: start;
+      padding: 42px 0;
+      border-top: 1px solid var(--line-strong);
+      border-bottom: 1px solid var(--line-strong);
+    }
+
+    .for-whom h2 {
+      margin: 0;
+      font-size: clamp(30px, 3.3vw, 44px);
+      line-height: 1.22;
+      letter-spacing: -0.04em;
+      text-wrap: balance;
+    }
+
+    .for-list {
+      display: grid;
+      gap: 0;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .for-list li {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 16px;
+      align-items: start;
+      padding: 0 0 19px;
+    }
+
+    .for-list li + li {
+      padding-top: 19px;
+      border-top: 1px solid var(--line);
+    }
+
+    .for-list svg {
+      width: 23px;
+      height: 23px;
+      margin-top: 2px;
+      color: var(--brand);
+    }
+
+    .for-list strong {
+      display: block;
+      font-size: 17px;
+    }
+
+    .for-list span {
+      display: block;
+      margin-top: 4px;
+      color: var(--ink-2);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    /* FAQ */
+    .faq {
+      padding: 0 0 116px;
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: minmax(260px, 0.55fr) minmax(0, 1fr);
+      gap: 84px;
+      align-items: start;
+    }
+
+    .faq-intro {
+      position: sticky;
+      top: 112px;
+    }
+
+    .faq-intro h2 {
+      margin: 14px 0 18px;
+      font-size: clamp(36px, 4vw, 52px);
+      line-height: 1.16;
+      letter-spacing: -0.045em;
+    }
+
+    .faq-intro p:not(.eyebrow) {
+      max-width: 360px;
+      margin: 0;
+      color: var(--ink-2);
+      font-size: 16px;
+      line-height: 1.75;
+    }
+
+    .faq-list {
+      border-top: 1px solid var(--line-strong);
+    }
+
+    .faq-list details {
+      border-bottom: 1px solid var(--line-strong);
+    }
+
+    .faq-list summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      min-height: 82px;
+      padding: 22px 0;
+      cursor: pointer;
+      font-size: 18px;
+      font-weight: 750;
+      list-style: none;
+    }
+
+    .faq-list summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-plus {
+      position: relative;
+      width: 32px;
+      height: 32px;
+      flex: 0 0 auto;
+      border: 1px solid var(--line-strong);
+      border-radius: 50%;
+    }
+
+    .faq-plus::before,
+    .faq-plus::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 12px;
+      height: 1.5px;
+      background: var(--brand);
+      transform: translate(-50%, -50%);
+      transition: transform 0.18s ease;
+    }
+
+    .faq-plus::after {
+      transform: translate(-50%, -50%) rotate(90deg);
+    }
+
+    details[open] .faq-plus::after {
+      transform: translate(-50%, -50%) rotate(0deg);
+    }
+
+    .faq-answer {
+      max-width: 760px;
+      padding: 0 58px 24px 0;
+      color: var(--ink-2);
+      font-size: 16px;
+      line-height: 1.8;
+    }
+
+    /* Closing */
+    .closing {
+      padding: 0 0 54px;
+    }
+
+    .closing-panel {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 48px;
+      align-items: end;
+      padding: 66px;
+      overflow: hidden;
+      background: var(--brand-soft);
+      border-radius: 38px;
+    }
+
+    .closing-panel::after {
+      content: "";
+      position: absolute;
+      top: -138px;
+      right: 180px;
+      width: 280px;
+      height: 280px;
+      border: 42px solid rgba(31, 122, 77, 0.09);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .closing-panel h2 {
+      max-width: 740px;
+    }
+
+    .closing-panel p:not(.eyebrow) {
+      max-width: 620px;
+      margin: 18px 0 0;
+      color: var(--ink-2);
+      font-size: 17px;
+    }
+
+    .closing-actions {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 14px;
+      min-width: 176px;
+    }
+
+    .closing-actions .secondary-link {
+      justify-content: center;
+      border-bottom: 0;
+    }
+
+    /* Footer */
+    .site-footer {
+      padding: 28px 0 34px;
+      border-top: 1px solid var(--line);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: minmax(260px, 1fr) auto;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .footer-brand .brand-mark {
+      width: 36px;
+      height: 36px;
+    }
+
+    .footer-brand strong {
+      display: block;
+      font-size: 15px;
+    }
+
+    .footer-brand p {
+      margin: 6px 0 0;
+      color: var(--ink-2);
+      font-size: 13px;
+    }
+
+    .footer-meta {
+      max-width: 650px;
+      color: var(--ink-3);
+      font-size: 12px;
+      line-height: 1.9;
+      text-align: right;
+    }
+
+    .footer-meta a:hover {
+      color: var(--brand);
+      text-decoration: underline;
+    }
+
+    .footer-meta span {
+      display: block;
+    }
+
+    /* Responsive */
+    @media (max-width: 1080px) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 0.95fr) minmax(400px, 0.85fr);
+        gap: 36px;
+      }
+
+      .hero h1 {
+        font-size: clamp(46px, 5.6vw, 64px);
+      }
+
+      .hero-board {
+        min-height: 555px;
+      }
+
+      .hero-arch {
+        right: 0;
+        left: 56px;
+      }
+
+      .plan-card {
+        width: 320px;
+      }
+
+      .capture-card {
+        width: 205px;
+      }
+
+      .section-head {
+        gap: 48px;
+      }
+
+      .chat-panel {
+        gap: 42px;
+        padding: 52px 42px;
+      }
+
+      .remember-grid {
+        gap: 48px;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .desktop-nav,
+      .header-actions .login-link {
+        display: none;
+      }
+
+      .header-actions {
+        margin-left: auto;
+      }
+
+      .menu-button {
+        display: inline-flex;
+      }
+
+      .mobile-nav {
+        position: fixed;
+        top: 74px;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        display: grid;
+        align-content: start;
+        gap: 0;
+        padding: 18px 24px 32px;
+        background: var(--canvas);
+        border-top: 1px solid var(--line);
+      }
+
+      .mobile-nav[hidden] {
+        display: none;
+      }
+
+      .mobile-nav a {
+        display: flex;
+        align-items: center;
+        min-height: 56px;
+        padding: 0 4px;
+        border-bottom: 1px solid var(--line);
+        font-size: 17px;
+        font-weight: 700;
+      }
+
+      .mobile-nav .btn {
+        margin-top: 20px;
+        border-bottom: 0;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 62px;
+      }
+
+      .hero-copy {
+        max-width: 760px;
+      }
+
+      .hero h1 {
+        font-size: clamp(48px, 8vw, 72px);
+      }
+
+      .hero-board {
+        width: min(100%, 590px);
+        margin-inline: auto;
+      }
+
+      .section-head,
+      .remember-grid,
+      .chat-panel,
+      .for-whom-inner,
+      .faq-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-head {
+        gap: 22px;
+      }
+
+      .section-head > p {
+        max-width: 620px;
+      }
+
+      .ability-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .ability-stack {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .remember-grid {
+        gap: 58px;
+      }
+
+      .record-board {
+        width: min(100%, 650px);
+      }
+
+      .chat-panel {
+        gap: 52px;
+      }
+
+      .chat-stage {
+        width: min(100%, 600px);
+      }
+
+      .faq-intro {
+        position: static;
+      }
+
+      .faq-grid {
+        gap: 44px;
+      }
+
+      .closing-panel {
+        grid-template-columns: 1fr;
+        align-items: start;
+      }
+
+      .closing-actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .wrap {
+        width: min(calc(100% - 32px), var(--content));
+      }
+
+      .nav-wrap {
+        min-height: 68px;
+      }
+
+      .brand-mark {
+        width: 38px;
+        height: 38px;
+      }
+
+      .brand-copy strong {
+        font-size: 15px;
+      }
+
+      .brand-copy small {
+        display: none;
+      }
+
+      .header-actions .btn {
+        min-height: 44px;
+        padding-inline: 14px;
+        font-size: 13px;
+      }
+
+      .menu-button {
+        width: 42px;
+        height: 42px;
+      }
+
+      .mobile-nav {
+        top: 68px;
+        padding-inline: 16px;
+      }
+
+      .section {
+        padding: 78px 0;
+      }
+
+      .hero {
+        padding: 52px 0 72px;
+      }
+
+      .hero::before {
+        display: none;
+      }
+
+      .hero-grid {
+        gap: 48px;
+      }
+
+      .hero-copy {
+        padding-top: 0;
+      }
+
+      .hero h1 {
+        margin-top: 18px;
+        font-size: clamp(42px, 12.5vw, 58px);
+        line-height: 1.09;
+      }
+
+      .hero-lead {
+        font-size: 17px;
+        line-height: 1.72;
+      }
+
+      .hero-actions {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 14px;
+        margin-top: 28px;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+
+      .hero-notes {
+        gap: 10px 18px;
+        margin-top: 25px;
+      }
+
+      .hero-board {
+        min-height: 520px;
+        margin-top: -9px;
+      }
+
+      .hero-arch {
+        right: -16px;
+        bottom: 34px;
+        left: 32px;
+      }
+
+      .hero-illustration {
+        inset: 44px 2px 38px 18px;
+        width: calc(100% - 20px);
+        height: calc(100% - 82px);
+      }
+
+      .capture-card {
+        top: 11px;
+        left: -2px;
+        width: 184px;
+        padding: 15px;
+      }
+
+      .capture-card-top {
+        gap: 9px;
+      }
+
+      .capture-icon {
+        width: 37px;
+        height: 37px;
+      }
+
+      .capture-card strong {
+        font-size: 14px;
+      }
+
+      .capture-tags {
+        margin-top: 13px;
+      }
+
+      .capture-tags span {
+        font-size: 11px;
+      }
+
+      .plan-card {
+        right: -4px;
+        width: min(305px, 85vw);
+        padding: 21px;
+      }
+
+      .plan-card-header strong {
+        font-size: 16px;
+      }
+
+      .plan-steps span {
+        font-size: 14px;
+      }
+
+      .plan-steps em {
+        font-size: 12px;
+      }
+
+      .hero-label {
+        top: 206px;
+      }
+
+      .visual-note {
+        left: 37px;
+        bottom: -1px;
+      }
+
+      .section-head {
+        margin-bottom: 38px;
+      }
+
+      .section-head h2,
+      .remember-copy h2,
+      .chat-copy h2,
+      .closing-panel h2 {
+        font-size: 36px;
+        line-height: 1.18;
+      }
+
+      .section-head > p,
+      .remember-copy > p:not(.eyebrow),
+      .chat-copy > p:not(.eyebrow) {
+        font-size: 16px;
+      }
+
+      .ability-main {
+        min-height: 565px;
+        padding: 28px;
+      }
+
+      .ability-index {
+        margin-bottom: 68px;
+      }
+
+      .ability-main h3 {
+        max-width: 320px;
+        font-size: 31px;
+      }
+
+      .ability-main > p:last-of-type {
+        font-size: 16px;
+      }
+
+      .scan-stage {
+        right: 22px;
+        bottom: 22px;
+        width: 225px;
+        height: 142px;
+      }
+
+      .scan-plant {
+        width: 96px;
+        height: 96px;
+      }
+
+      .ability-stack {
+        grid-template-columns: 1fr;
+      }
+
+      .ability-small {
+        grid-template-columns: 50px 1fr;
+        gap: 16px;
+        padding: 26px 23px;
+      }
+
+      .icon-box {
+        width: 50px;
+        height: 50px;
+        border-radius: 16px;
+      }
+
+      .ability-small h3 {
+        font-size: 22px;
+      }
+
+      .remember {
+        padding: 78px 0;
+      }
+
+      .record-board {
+        padding: 18px;
+        border-radius: 25px;
+        transform: none;
+      }
+
+      .profile-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .profile-tile {
+        display: grid;
+        grid-template-columns: 36px 1fr;
+        column-gap: 13px;
+        align-items: center;
+      }
+
+      .profile-tile svg {
+        grid-row: 1 / span 2;
+        margin: 0;
+      }
+
+      .profile-tile span {
+        margin-top: 2px;
+      }
+
+      .reminder-panel {
+        padding: 19px;
+      }
+
+      .reminder-list li {
+        padding: 12px;
+      }
+
+      .chat-section {
+        padding-bottom: 78px;
+      }
+
+      .chat-panel {
+        gap: 38px;
+        padding: 38px 20px 22px;
+        border-radius: 28px;
+      }
+
+      .chat-copy {
+        padding-inline: 9px;
+      }
+
+      .chat-stage {
+        padding: 13px;
+        border-radius: 24px;
+      }
+
+      .chat-window {
+        padding: 21px 17px;
+        border-radius: 18px;
+        transform: none;
+      }
+
+      .chat-stage::before {
+        top: 22px;
+        right: 24px;
+      }
+
+      .message {
+        max-width: 92%;
+        font-size: 13px;
+      }
+
+      .for-whom {
+        padding-bottom: 78px;
+      }
+
+      .for-whom-inner {
+        gap: 30px;
+        padding: 32px 0;
+      }
+
+      .faq {
+        padding-bottom: 82px;
+      }
+
+      .faq-grid {
+        gap: 32px;
+      }
+
+      .faq-list summary {
+        min-height: 74px;
+        gap: 18px;
+        font-size: 16px;
+      }
+
+      .faq-answer {
+        padding-right: 0;
+        font-size: 15px;
+      }
+
+      .closing {
+        padding-bottom: 38px;
+      }
+
+      .closing-panel {
+        gap: 30px;
+        padding: 38px 23px;
+        border-radius: 28px;
+      }
+
+      .closing-panel::after {
+        right: -90px;
+      }
+
+      .closing-actions {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .closing-actions .btn {
+        width: 100%;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .footer-meta {
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 390px) {
+      .brand-copy strong {
+        max-width: 95px;
+        white-space: nowrap;
+      }
+
+      .header-actions .btn {
+        padding-inline: 12px;
+      }
+
+      .hero h1 {
+        font-size: 41px;
+      }
+
+      .hero-board {
+        min-height: 500px;
+      }
+
+      .plan-card {
+        width: 292px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header" id="top">
+    <div class="wrap nav-wrap">
+      <a class="brand" href="#top" aria-label="Sekai PetPlant 返回顶部">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <rect width="48" height="48" rx="15" fill="#1f7a4d"/>
+          <path d="M12 31.5c5.7-1.5 10-5.4 12.8-11.7" fill="none" stroke="#fdfdf9" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M24.8 19.8c1.5-5 5-8.1 10.1-8.2.4 5-1.9 8.8-6.1 10.7-1.7.8-3.1.6-4-.3-.9-.7-.9-1.5 0-2.2Z" fill="#d5efb5"/>
+          <circle cx="17.7" cy="16.9" r="3" fill="#fdfdf9"/>
+          <circle cx="24.8" cy="15.7" r="3.2" fill="#fdfdf9"/>
+          <circle cx="31.7" cy="18.3" r="2.8" fill="#fdfdf9"/>
+          <path d="M19.5 27.2c0-3 2.9-5.2 6.3-5.2 3.3 0 6 2.2 6 5 0 2.4-2.3 4.3-6 4.3-3.7 0-6.3-1.7-6.3-4.1Z" fill="#fdfdf9"/>
+        </svg>
+        <span class="brand-copy">
+          <strong>Sekai PetPlant</strong>
+          <small>世宠绿护</small>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="主导航">
+        <a href="#abilities">能做什么</a>
+        <a href="#how">照护流程</a>
+        <a href="#faq">常见问题</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="login-link" href="https://sekaipetplant.com/login">登录</a>
+        <a class="btn btn-sm" href="https://sekaipetplant.com/register">
+          开始使用
+          <svg class="button-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M4 10h11M11 5l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <button class="menu-button" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="mobile-nav">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="移动端导航" hidden>
+      <a href="#abilities">能做什么</a>
+      <a href="#how">照护流程</a>
+      <a href="#ai">AI 对话</a>
+      <a href="#faq">常见问题</a>
+      <a href="https://sekaipetplant.com/login">登录</a>
+      <a class="btn" href="https://sekaipetplant.com/register">开始使用</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">宠物 × 绿植 · AI 护理助手</p>
+          <h1 id="hero-title">拍一张照，<br><span>把宠物和绿植</span><br>照顾好。</h1>
+          <p class="hero-lead">识别宠物与植物状态，记住每一次浇水、喂养和提醒。遇到问题，还能随时和 AI 聊聊，把零散的照护变成清楚、可执行的日常。</p>
+          <div class="hero-actions">
+            <a class="btn" href="https://sekaipetplant.com/register">
+              开始使用
+              <svg class="button-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M4 10h11M11 5l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a class="secondary-link" href="https://sekaipetplant.com/login">已有账号，登录</a>
+          </div>
+          <ul class="hero-notes" aria-label="产品特点">
+            <li>
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="m4.5 10.5 3.4 3.4 7.6-8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              拍照识别
+            </li>
+            <li>
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="m4.5 10.5 3.4 3.4 7.6-8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              智能提醒
+            </li>
+            <li>
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="m4.5 10.5 3.4 3.4 7.6-8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              浏览器直接使用
+            </li>
+          </ul>
+        </div>
+
+        <div class="hero-board" aria-label="Sekai PetPlant 照护流程示意">
+          <div class="hero-arch" aria-hidden="true">
+            <svg class="hero-illustration" viewBox="0 0 460 520" fill="none">
+              <path d="M276 440c-2-97 4-184 23-267" stroke="#1f7a4d" stroke-width="6" stroke-linecap="round"/>
+              <path d="M287 274c-42-4-71-30-84-76 49-2 82 22 91 69" fill="#76ae84"/>
+              <path d="M289 213c39-10 68-39 81-86-48 2-80 31-88 78" fill="#1f7a4d"/>
+              <path d="M280 340c46-2 78-27 96-75-51 0-88 24-101 69" fill="#a8c7a9"/>
+              <path d="M278 388c-39-3-67-26-80-67 44-1 76 20 86 61" fill="#4d8f67"/>
+              <path d="M236 443h77l-11 51c-2 10-11 17-21 17h-15c-10 0-19-7-21-17l-9-51Z" fill="#b97636"/>
+              <rect x="226" y="430" width="98" height="25" rx="12.5" fill="#c98a4a"/>
+              <circle cx="357" cy="156" r="67" fill="#fdfdf9" fill-opacity=".74"/>
+              <circle cx="357" cy="173" r="22" fill="#1f7a4d"/>
+              <circle cx="331" cy="143" r="10" fill="#1f7a4d"/>
+              <circle cx="353" cy="130" r="11" fill="#1f7a4d"/>
+              <circle cx="377" cy="140" r="10" fill="#1f7a4d"/>
+              <circle cx="392" cy="161" r="8.5" fill="#1f7a4d"/>
+              <path d="M88 434c26-2 49 2 68 12" stroke="#1f7a4d" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 11"/>
+              <path d="M58 387c18-2 35 1 50 9" stroke="#1f7a4d" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 11"/>
+            </svg>
+          </div>
+
+          <span class="hero-label">PET + PLANT</span>
+
+          <article class="capture-card">
+            <div class="capture-card-top">
+              <span class="capture-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M8 6.5 9.5 4h5L16 6.5h2.5A2.5 2.5 0 0 1 21 9v8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17V9a2.5 2.5 0 0 1 2.5-2.5H8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                  <circle cx="12" cy="12.8" r="3.4" stroke="currentColor" stroke-width="1.7"/>
+                </svg>
+              </span>
+              <div>
+                <small>第一步</small>
+                <strong>拍一张照片</strong>
+              </div>
+            </div>
+            <div class="capture-tags" aria-label="识别对象">
+              <span>宠物</span>
+              <span>绿植</span>
+            </div>
+          </article>
+
+          <article class="plan-card">
+            <div class="plan-card-header">
+              <strong>一条完整的照护路径</strong>
+              <span>01—03</span>
+            </div>
+            <ol class="plan-steps">
+              <li>
+                <b>01</b>
+                <div>
+                  <span>拍一张，先看清</span>
+                  <em>识别宠物或植物，补充你观察到的变化。</em>
+                </div>
+              </li>
+              <li>
+                <b>02</b>
+                <div>
+                  <span>记下来，不再零散</span>
+                  <em>把档案、护理记录和问题放在一起。</em>
+                </div>
+              </li>
+              <li>
+                <b>03</b>
+                <div>
+                  <span>到时间，提醒你</span>
+                  <em>浇水、喂养与日常护理，提前安排好。</em>
+                </div>
+              </li>
+            </ol>
+          </article>
+          <span class="visual-note">产品流程示意</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section abilities" id="abilities" aria-labelledby="abilities-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">三件事，放在一个地方</p>
+            <h2 id="abilities-title">从“它怎么了”，<br>到“下一步做什么”。</h2>
+          </div>
+          <p>拍照识别、智能提醒和 AI 对话不是三个孤立工具。它们围绕同一份宠物与绿植档案，连成一条更顺手的照护路径。</p>
+        </div>
+
+        <div class="ability-grid">
+          <article class="ability-main">
+            <p class="ability-index">01 / 拍照识别</p>
+            <h3>先拍一张，<br>把模糊的担心变得具体。</h3>
+            <p>上传宠物或植物照片，让 AI 帮你识别对象与可见状态；拿不准时，再补充最近的变化和照护情况。</p>
+            <div class="scan-stage" aria-label="拍照识别示意">
+              <svg class="scan-plant" viewBox="0 0 140 140" fill="none" aria-hidden="true">
+                <path d="M73 114c0-28 2-52 7-75" stroke="#1f7a4d" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M76 66c-17-2-28-12-33-30 20-1 33 8 37 27" fill="#76ae84"/>
+                <path d="M78 49c16-4 27-15 32-33-19 0-32 11-36 31" fill="#1f7a4d"/>
+                <path d="M75 91c19-2 32-12 39-31-20 0-35 10-40 29" fill="#a8c7a9"/>
+                <path d="M49 110h53l-8 21H57l-8-21Z" fill="#b97636"/>
+              </svg>
+              <span class="scan-result">
+                <svg viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                  <path d="m4 9.2 3 3 7-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                识别对象与可见状态
+              </span>
+            </div>
+          </article>
+
+          <div class="ability-stack">
+            <article class="ability-small">
+              <span class="icon-box" aria-hidden="true">
+                <svg viewBox="0 0 28 28" fill="none">
+                  <path d="M7 5.5h11l3 3V22a1.5 1.5 0 0 1-1.5 1.5h-12A1.5 1.5 0 0 1 6 22V7a1.5 1.5 0 0 1 1-1.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                  <path d="M10 12h7M10 16h7M10 20h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <div>
+                <p class="small-index">02 / 护理档案</p>
+                <h3>每一次照顾，都有迹可循。</h3>
+                <p>把宠物与绿植的资料、护理记录和日常安排集中保存，不再翻聊天记录找“上次是什么时候”。</p>
+              </div>
+            </article>
+
+            <article class="ability-small">
+              <span class="icon-box" aria-hidden="true">
+                <svg viewBox="0 0 28 28" fill="none">
+                  <path d="M21 10.5a7 7 0 1 0-14 0c0 8-3.2 10.2-3.2 10.2h20.4S21 18.5 21 10.5Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M15.9 24a2.3 2.3 0 0 1-3.8 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <div>
+                <p class="small-index">03 / 智能提醒</p>
+                <h3>该做什么，到点提醒你。</h3>
+                <p>把浇水、喂养、疫苗与日常护理排进计划，让重要的小事不再靠记忆。</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="remember" id="how" aria-labelledby="how-title">
+      <div class="wrap remember-grid">
+        <div class="remember-copy">
+          <p class="eyebrow">把照护连成日常</p>
+          <h2 id="how-title">它不只会回答问题，<br>还会帮你记住。</h2>
+          <p>真正让人疲惫的，往往是零散的小事：浇过水了吗？上一次护理是什么时候？把信息放回同一个地方，照护才会变得从容。</p>
+          <ul class="feature-list">
+            <li>
+              <svg viewBox="0 0 22 22" fill="none" aria-hidden="true">
+                <path d="m5 11.2 3.6 3.6L17 6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <div>
+                <strong>宠物与绿植，各有档案</strong>
+                <span>把对象信息和护理记录分开整理，查找更直接。</span>
+              </div>
+            </li>
+            <li>
+              <svg viewBox="0 0 22 22" fill="none" aria-hidden="true">
+                <path d="m5 11.2 3.6 3.6L17 6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <div>
+                <strong>护理提醒，不漏掉下一步</strong>
+                <span>浇水、喂养、疫苗和其他护理事项，都能提前安排。</span>
+              </div>
+            </li>
+            <li>
+              <svg viewBox="0 0 22 22" fill="none" aria-hidden="true">
+                <path d="m5 11.2 3.6 3.6L17 6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <div>
+                <strong>问题与上下文，留在对话里</strong>
+                <span>继续追问时，不用每次从头解释一遍。</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="record-board" aria-label="护理档案与提醒界面示意">
+          <div class="record-topbar">
+            <strong>我的护理档案</strong>
+            <span class="status-pill">界面示意</span>
+          </div>
+          <div class="profile-grid">
+            <div class="profile-tile">
+              <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <circle cx="10" cy="10" r="3.4" fill="currentColor"/>
+                <circle cx="18" cy="8.5" r="3.6" fill="currentColor"/>
+                <circle cx="25" cy="12" r="3.1" fill="currentColor"/>
+                <path d="M12.8 22.5c0-4 3.6-7 8.2-7 4.3 0 7.8 2.9 7.8 6.6 0 3.2-3 5.7-7.9 5.7-4.9 0-8.1-2.2-8.1-5.3Z" fill="currentColor"/>
+              </svg>
+              <strong>宠物档案</strong>
+              <span>资料与日常护理记录</span>
+            </div>
+            <div class="profile-tile">
+              <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <path d="M16 28V10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M17 17c-7-1-10.7-5.1-11.8-12.2C13.2 4.6 18 8.3 20 15.7" fill="currentColor"/>
+                <path d="M17.5 12c5.2-2 8.2-5.8 9.3-11.2C20.1 1.8 15.8 5.8 14 12" fill="currentColor"/>
+                <path d="M9 26h15l-2 4H11l-2-4Z" fill="currentColor"/>
+              </svg>
+              <strong>绿植档案</strong>
+              <span>养护记录与提醒安排</span>
+            </div>
+          </div>
+          <div class="reminder-panel">
+            <h3>接下来要做的</h3>
+            <ul class="reminder-list">
+              <li>
+                <span>浇水提醒</span>
+                <em>按时提醒</em>
+              </li>
+              <li>
+                <span>喂养提醒</span>
+                <em>按时提醒</em>
+              </li>
+              <li>
+                <span>疫苗与护理</span>
+                <em>提前安排</em>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chat-section" id="ai" aria-labelledby="ai-title">
+      <div class="wrap">
+        <div class="chat-panel">
+          <div class="chat-copy">
+            <p class="eyebrow">AI 对话</p>
+            <h2 id="ai-title">拿不准的时候，<br>把照片和问题一起交给 AI。</h2>
+            <p>从日常养护到异常观察，都可以用自然语言继续问。AI 可结合上传的图片、护理档案与知识库内容回答，把下一步说清楚。</p>
+            <ul class="chat-points" aria-label="AI 对话能力">
+              <li>上传图片</li>
+              <li>继续追问</li>
+              <li>结合档案</li>
+              <li>带来源回答</li>
+            </ul>
+            <p class="safety-note">AI 提供护理信息参考，不能替代专业诊断。宠物或植物出现明显异常时，请及时联系医生或园艺专业人员。</p>
+          </div>
+
+          <div class="chat-stage" aria-label="AI 对话界面示意">
+            <div class="chat-window">
+              <div class="chat-window-head">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-4-.9L3 21l1.9-4.9a8.4 8.4 0 0 1-1-4A8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                </svg>
+                护理对话
+              </div>
+              <div class="message message-user">帮我看看它最近怎么了，这是刚拍的照片。</div>
+              <div class="message message-ai">
+                <strong>先别急，我们一步步看。</strong>
+                可以先告诉我最近光照、浇水或饮食有没有变化。我会结合照片和这些信息，再整理需要留意的部分。
+                <div class="message-source">
+                  <svg viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                    <path d="M4 3.5h8l2 2v9H4v-11Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                    <path d="M6.5 8h5M6.5 11h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  </svg>
+                  参考图片、档案与知识库
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="for-whom" aria-labelledby="for-title">
+      <div class="wrap">
+        <div class="for-whom-inner">
+          <h2 id="for-title">认真照顾，<br>也从容生活。</h2>
+          <ul class="for-list">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="m5 12.2 4 4L19 6.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <div>
+                <strong>忙碌的养宠人</strong>
+                <span>把喂养、疫苗和护理安排放在一处，少记一件是一件。</span>
+              </div>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="m5 12.2 4 4L19 6.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <div>
+                <strong>绿植养护新手</strong>
+                <span>不确定叶片为什么发黄、该不该浇水时，拍张照再继续问。</span>
+              </div>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="m5 12.2 4 4L19 6.8" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <div>
+                <strong>想把照护记录留在一起的人</strong>
+                <span>把资料、问题和提醒收拢起来，让每次照顾都更从容。</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <div class="wrap faq-grid">
+        <div class="faq-intro">
+          <p class="eyebrow">常见问题</p>
+          <h2 id="faq-title">开始之前，<br>你可能想知道。</h2>
+          <p>如果这里没有你要找的答案，可以先进入产品体验，或在登录后继续向 AI 提问。</p>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary>
+              Sekai PetPlant 能帮我做什么？
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">它把宠物与绿植护理中常用的几件事放在同一个地方：拍照识别、护理档案、智能提醒和 AI 对话。你可以从一个具体问题开始，再慢慢建立自己的照护记录。</div>
+          </details>
+          <details>
+            <summary>
+              第一次从哪里开始？
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">注册后先给宠物或植物拍一张照片，补充你观察到的情况；随后建立档案、安排提醒，遇到拿不准的问题再继续和 AI 聊聊。</div>
+          </details>
+          <details>
+            <summary>
+              一定要下载 App 吗？
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">不用。当前产品通过浏览器使用，电脑和手机都可以打开。</div>
+          </details>
+          <details>
+            <summary>
+              AI 的回答能直接当作诊断吗？
+              <span class="faq-plus" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-answer">不能。AI 可以帮助你整理信息、理解护理问题并给出下一步建议；宠物或植物出现明显异常时，请及时联系专业医生或园艺人员。</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing" aria-labelledby="closing-title">
+      <div class="wrap">
+        <div class="closing-panel">
+          <div>
+            <p class="eyebrow">现在就开始</p>
+            <h2 id="closing-title">下一次照护，<br>从一张照片开始。</h2>
+            <p>认识它、记住它、按时照顾它。把宠物的日常和绿植的生长，都放进一个更清楚的地方。</p>
+          </div>
+          <div class="closing-actions">
+            <a class="btn" href="https://sekaipetplant.com/register">
+              开始使用
+              <svg class="button-arrow" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M4 10h11M11 5l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a class="secondary-link" href="https://sekaipetplant.com/login">已有账号，登录</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <rect width="48" height="48" rx="15" fill="#1f7a4d"/>
+          <path d="M12 31.5c5.7-1.5 10-5.4 12.8-11.7" fill="none" stroke="#fdfdf9" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M24.8 19.8c1.5-5 5-8.1 10.1-8.2.4 5-1.9 8.8-6.1 10.7-1.7.8-3.1.6-4-.3-.9-.7-.9-1.5 0-2.2Z" fill="#d5efb5"/>
+          <circle cx="17.7" cy="16.9" r="3" fill="#fdfdf9"/>
+          <circle cx="24.8" cy="15.7" r="3.2" fill="#fdfdf9"/>
+          <circle cx="31.7" cy="18.3" r="2.8" fill="#fdfdf9"/>
+          <path d="M19.5 27.2c0-3 2.9-5.2 6.3-5.2 3.3 0 6 2.2 6 5 0 2.4-2.3 4.3-6 4.3-3.7 0-6.3-1.7-6.3-4.1Z" fill="#fdfdf9"/>
+        </svg>
+        <div>
+          <strong>Sekai PetPlant · 世宠绿护</strong>
+          <p>用心守护每一个小生命。</p>
+        </div>
+      </div>
+      <div class="footer-meta">
+        <span>Sekai PetPlant © 2026 · 宠物与绿植 AI 护理助手</span>
+        <span><a href="https://beian.mps.gov.cn/#/query/webSearch?code=32062102001471" target="_blank" rel="noopener noreferrer">苏公网安备32062102001471号</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">苏ICP备2026075056号-1</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var button = document.querySelector('.menu-button');
+      var nav = document.getElementById('mobile-nav');
+
+      function setMenu(open) {
+        nav.hidden = !open;
+        button.setAttribute('aria-expanded', String(open));
+        button.setAttribute('aria-label', open ? '关闭导航菜单' : '打开导航菜单');
+        document.body.classList.toggle('menu-open', open);
+      }
+
+      button.addEventListener('click', function () {
+        setMenu(nav.hidden);
+      });
+
+      nav.addEventListener('click', function (event) {
+        if (event.target.closest('a')) setMenu(false);
+      });
+
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && !nav.hidden) {
+          setMenu(false);
+          button.focus();
+        }
+      });
+
+      window.addEventListener('resize', function () {
+        if (window.innerWidth > 900 && !nav.hidden) setMenu(false);
+      });
+    })();
+  </script>
+</body>
+</html>

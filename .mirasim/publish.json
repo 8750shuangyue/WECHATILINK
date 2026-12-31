@@ -1,0 +1,20 @@
+{
+  "$schema": "https://mirasim.ai/schemas/publish-v1.json",
+  "version": 1,
+  "items": [
+    {
+      "id": "brand",
+      "kind": "static",
+      "title": "Sekai PetPlant 品牌规范 v1.0",
+      "summary": "SP 猫爪芽 Logo 家族、配色、字体、禁用示例与社媒 / 官网页头应用样例，一页看完品牌基础。",
+      "cover": "设计/品牌/发布素材/cover.png",
+      "root": "设计/品牌/发布",
+      "build": "python 设计/品牌/_src/build_publish.py",
+      "entry": "index.html",
+      "spa": false,
+      "access": {
+        "mode": "open"
+      }
+    }
+  ]
+}

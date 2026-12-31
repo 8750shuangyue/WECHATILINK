@@ -68,3 +68,6 @@ application-local*.properties
 *.keystore
 id_rsa*
 id_ed25519*
+
+### Local design probes ###
+设计/品牌/_src/_probe/

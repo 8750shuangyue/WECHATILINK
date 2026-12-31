@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Sekai PetPlant 品牌规范 v1.0 分享封面</title>
+<style>
+@font-face{font-family:'Fredoka';font-style:normal;font-weight:700;font-display:block;src:url(fonts/Fredoka-700.woff2) format('woff2')}
+@font-face{font-family:'Noto Sans SC';font-style:normal;font-weight:500;font-display:block;src:url(fonts/NotoSansSC-subset-500.woff2) format('woff2')}
+@font-face{font-family:'Noto Sans SC';font-style:normal;font-weight:800;font-display:block;src:url(fonts/NotoSansSC-subset-800.woff2) format('woff2')}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1200px;height:630px;overflow:hidden}
+body{
+  position:relative;
+  background:#143F31;
+  color:#FDFDF9;
+  font-family:'Noto Sans SC','Microsoft YaHei',sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.glow-a,.glow-b{position:absolute;border-radius:50%;pointer-events:none}
+.glow-a{width:620px;height:620px;right:-210px;top:-260px;background:radial-gradient(circle,rgba(31,122,77,.92) 0%,rgba(31,122,77,.22) 52%,rgba(31,122,77,0) 72%)}
+.glow-b{width:430px;height:430px;left:-180px;bottom:-250px;background:radial-gradient(circle,rgba(183,229,154,.18) 0%,rgba(183,229,154,0) 68%)}
+.orbit{position:absolute;right:-142px;bottom:-240px;width:660px;height:660px;border:1px solid rgba(253,253,249,.11);border-radius:50%}
+.orbit::after{content:"";position:absolute;inset:78px;border:1px solid rgba(183,229,154,.18);border-radius:50%}
+.wrap{position:relative;z-index:1;height:100%;padding:54px 68px 46px;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;justify-content:space-between}
+.eyebrow{font-family:'Fredoka',sans-serif;font-size:14px;font-weight:700;letter-spacing:.18em;color:#B7E59A}
+.badge{font-family:'Fredoka',sans-serif;font-size:13px;font-weight:700;letter-spacing:.14em;color:#DDEBE1;border:1px solid rgba(253,253,249,.26);border-radius:999px;padding:9px 17px}
+.main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 525px;gap:30px;align-items:center}
+.copy{padding-top:6px}
+h1{font-size:84px;line-height:1.02;letter-spacing:-.04em;font-weight:800;margin-bottom:20px}
+h1 .sp{font-family:'Fredoka',sans-serif;letter-spacing:-.045em;color:#B7E59A;margin-right:14px}
+.lead{font-size:26px;line-height:1.52;font-weight:500;color:#DDEBE1;max-width:420px}
+.meta{display:flex;gap:10px;margin-top:34px}
+.chip{font-size:14px;color:#DDEBE1;background:rgba(253,253,249,.08);border:1px solid rgba(253,253,249,.13);border-radius:999px;padding:8px 14px}
+.art{position:relative;height:390px;display:flex;align-items:center;justify-content:center}
+.glyph{position:absolute;width:470px;height:auto;opacity:.09;right:8px;top:-8px;transform:rotate(-7deg)}
+.logo{position:relative;width:520px;filter:drop-shadow(0 22px 34px rgba(0,0,0,.22))}
+.logo img{display:block;width:100%;height:auto}
+.appicon{position:absolute;right:2px;bottom:-12px;width:126px;height:126px;border-radius:30px;box-shadow:0 18px 42px rgba(0,0,0,.34);transform:rotate(4deg)}
+.bottom{display:flex;align-items:center;justify-content:space-between;padding-top:20px;border-top:1px solid rgba(253,253,249,.14)}
+.swatches{display:flex;align-items:center;gap:10px}
+.swatch{width:20px;height:20px;border-radius:6px;border:1px solid rgba(253,253,249,.22)}
+.swatch.forest{background:#143F31}
+.swatch.brand{background:#1F7A4D}
+.swatch.sprout{background:#B7E59A}
+.swatch.clay{background:#B97636}
+.swatch.paper{background:#FDFDF9}
+.bottom-note{font-family:'Fredoka',sans-serif;font-size:13px;font-weight:700;letter-spacing:.15em;color:rgba(253,253,249,.56)}
+</style>
+</head>
+<body>
+  <div class="glow-a"></div>
+  <div class="glow-b"></div>
+  <div class="orbit"></div>
+  <div class="wrap">
+    <div class="top">
+      <div class="eyebrow">SEKAI PETPLANT · BRAND SYSTEM</div>
+      <div class="badge">V1.0 · 2026-12-31</div>
+    </div>
+    <div class="main">
+      <div class="copy">
+        <h1><span class="sp">SP</span>猫爪芽</h1>
+        <p class="lead">一株会照顾宠物的小芽。<br>品牌规范，一页看完。</p>
+        <div class="meta">
+          <span class="chip">Logo 家族</span>
+          <span class="chip">配色与字体</span>
+          <span class="chip">应用样例</span>
+        </div>
+      </div>
+      <div class="art">
+        <img class="glyph" src="../logo-glyph-dark.svg" alt="">
+        <div class="logo"><img src="../logo-dark.svg" alt="Sekai PetPlant"></div>
+        <img class="appicon" src="../icon-512.png" alt="SP 猫爪芽应用图标">
+      </div>
+    </div>
+    <div class="bottom">
+      <div class="swatches" aria-hidden="true">
+        <span class="swatch forest"></span>
+        <span class="swatch brand"></span>
+        <span class="swatch sprout"></span>
+        <span class="swatch clay"></span>
+        <span class="swatch paper"></span>
+      </div>
+      <div class="bottom-note">SEKAI PETPLANT · BRAND SHEET · 03 SP 猫爪芽</div>
+    </div>
+  </div>
+</body>
+</html>

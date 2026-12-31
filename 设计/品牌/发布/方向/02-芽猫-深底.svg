@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="240" viewBox="0 0 720 240" role="img" aria-labelledby="title desc">
+  <title id="title">芽猫：深色底版本</title>
+  <desc id="desc">暖白猫脸配浅绿叶子耳朵，旁边是暖白 Sekai PetPlant 字标。</desc>
+  <g transform="translate(43 27) scale(1.28)">
+    <path d="M29 45C25 33 25 21 29 12C39 17 49 25 55 37C48 42 39 45 29 45Z" fill="#b7e59a"/>
+    <path d="M91 45C95 33 95 21 91 12C81 17 71 25 65 37C72 42 81 45 91 45Z" fill="#7cbd96"/>
+    <path d="M35 38C34 31 35 24 38 18" fill="none" stroke="#143f31" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M85 38C86 31 85 24 82 18" fill="none" stroke="#143f31" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M24 60C24 42 39 31 60 31C81 31 96 42 96 60C96 85 82 101 60 101C38 101 24 85 24 60Z" fill="#fdfdf9"/>
+    <circle cx="46" cy="66" r="4.3" fill="#143f31"/>
+    <circle cx="74" cy="66" r="4.3" fill="#143f31"/>
+    <path d="M55 75C58 72 62 72 65 75C63 80 57 80 55 75Z" fill="#1f7a4d"/>
+    <path d="M54 85C57 89 63 89 66 85" fill="none" stroke="#1f7a4d" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <text x="207" y="119" fill="#bfd2c6" font-family="'Arial Rounded MT Bold','Trebuchet MS','Segoe UI',sans-serif" font-size="27" font-weight="700" letter-spacing="3">Sekai</text>
+  <text x="202" y="183" fill="#fdfdf9" font-family="'Arial Rounded MT Bold','Trebuchet MS','Segoe UI',sans-serif" font-size="68" font-weight="800" letter-spacing="-2">PetPlant</text>
+</svg>

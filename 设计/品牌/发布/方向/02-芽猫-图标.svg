@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">芽猫：小图标</title>
+  <desc id="desc">深绿圆角方块中的暖白芽猫脸，叶子耳朵是浅绿色。</desc>
+  <rect width="64" height="64" rx="18" fill="#143f31"/>
+  <path d="M17 27C15 21 15 15 17 10C23 13 28 18 31 24C27 27 22 29 17 27Z" fill="#b7e59a"/>
+  <path d="M47 27C49 21 49 15 47 10C41 13 36 18 33 24C37 27 42 29 47 27Z" fill="#7cbd96"/>
+  <path d="M14 36C14 27 21 22 32 22C43 22 50 27 50 36C50 48 43 55 32 55C21 55 14 48 14 36Z" fill="#fdfdf9"/>
+  <circle cx="25" cy="38" r="2.8" fill="#143f31"/>
+  <circle cx="39" cy="38" r="2.8" fill="#143f31"/>
+  <path d="M29 43C31 41 33 41 35 43C34 46 30 46 29 43Z" fill="#1f7a4d"/>
+  <path d="M28 48C30 50 34 50 36 48" fill="none" stroke="#1f7a4d" stroke-width="1.8" stroke-linecap="round"/>
+</svg>

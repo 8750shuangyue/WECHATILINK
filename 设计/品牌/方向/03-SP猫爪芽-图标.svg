@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">SP 猫爪芽：小图标</title>
+  <desc id="desc">深绿圆角方块中的暖白 SP 字母，P 的圆肚为浅绿色并带爪印。</desc>
+  <rect width="64" height="64" rx="18" fill="#143f31"/>
+  <g transform="translate(3 6) scale(.46)">
+    <path d="M76 37C56 22 28 29 24 54C20 80 76 70 78 99C80 125 48 139 20 121" fill="none" stroke="#fdfdf9" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M72 36C76 22 87 13 100 13C96 27 86 36 73 40Z" fill="#b7e59a"/>
+    <path d="M84 43V132" fill="none" stroke="#fdfdf9" stroke-width="16" stroke-linecap="round"/>
+    <path d="M84 48H105C126 48 126 91 105 91H84Z" fill="#b7e59a" stroke="#fdfdf9" stroke-width="14" stroke-linejoin="round"/>
+    <ellipse cx="104" cy="75" rx="7.5" ry="6.3" fill="#143f31"/>
+    <circle cx="95" cy="65" r="3.2" fill="#143f31"/>
+    <circle cx="104" cy="62" r="3.3" fill="#143f31"/>
+    <circle cx="113" cy="65" r="3.2" fill="#143f31"/>
+  </g>
+</svg>

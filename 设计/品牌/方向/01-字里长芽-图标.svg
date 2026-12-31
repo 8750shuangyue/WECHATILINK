@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">字里长芽：小图标</title>
+  <desc id="desc">深绿圆角方块中，暖白色的 l 顶端长出一株浅绿嫩芽。</desc>
+  <rect width="64" height="64" rx="18" fill="#143f31"/>
+  <rect x="29" y="25" width="7" height="26" rx="3.5" fill="#fdfdf9"/>
+  <path d="M32 25C32 15 34 10 36 6" fill="none" stroke="#bfe3c8" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M32 21C24 20 18 15 15 9C23 9 29 12 34 18Z" fill="#b7e59a"/>
+  <path d="M34 16C40 13 46 8 49 3C41 4 36 8 32 14Z" fill="#78ba92"/>
+</svg>

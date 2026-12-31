@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="240" viewBox="0 0 720 240" role="img" aria-labelledby="title desc">
+  <title id="title">SP 猫爪芽：Sekai PetPlant 字母标方向</title>
+  <desc id="desc">S 像卷起的猫尾并长出一片叶子，P 的圆肚里藏着一个爪印，旁边是 PetPlant 字标。</desc>
+  <g transform="translate(43 43) scale(1.1)">
+    <path d="M76 37C56 22 28 29 24 54C20 80 76 70 78 99C80 125 48 139 20 121" fill="none" stroke="#143f31" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M72 36C76 22 87 13 100 13C96 27 86 36 73 40Z" fill="#9bc77e"/>
+    <path d="M84 43V132" fill="none" stroke="#143f31" stroke-width="16" stroke-linecap="round"/>
+    <path d="M84 48H105C126 48 126 91 105 91H84Z" fill="#b7e59a" stroke="#143f31" stroke-width="14" stroke-linejoin="round"/>
+    <ellipse cx="104" cy="75" rx="7.5" ry="6.3" fill="#143f31"/>
+    <circle cx="95" cy="65" r="3.2" fill="#143f31"/>
+    <circle cx="104" cy="62" r="3.3" fill="#143f31"/>
+    <circle cx="113" cy="65" r="3.2" fill="#143f31"/>
+  </g>
+  <text x="219" y="119" fill="#5f6f66" font-family="'Arial Rounded MT Bold','Trebuchet MS','Segoe UI',sans-serif" font-size="27" font-weight="700" letter-spacing="3">Sekai</text>
+  <text x="215" y="183" fill="#143f31" font-family="'Arial Rounded MT Bold','Trebuchet MS','Segoe UI',sans-serif" font-size="66" font-weight="800" letter-spacing="-2">PetPlant</text>
+</svg>
