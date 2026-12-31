@@ -10,6 +10,8 @@
 
 正式环境（阿里云，Nginx + HTTPS）：<https://sekaipetplant.com> / <https://www.sekaipetplant.com>
 
+品牌规范展示页：<https://sekaipetplant.com/brand/>
+
 本地开发环境：<http://localhost:8080>
 
 ---

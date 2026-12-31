@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="240" viewBox="0 0 720 240" role="img" aria-labelledby="title desc">
+  <title id="title">字里长芽：Sekai PetPlant 文字标方向</title>
+  <desc id="desc">小写 petplant 字标，其中 l 的顶端长出一株嫩芽。</desc>
+  <text id="wordmark" x="46" y="156" fill="#143f31" font-family="'Arial Rounded MT Bold','Trebuchet MS','Segoe UI',sans-serif" font-size="116" font-weight="800" letter-spacing="-5">petplant</text>
+  <g id="sprout" transform="translate(288 78)">
+    <path d="M0 0C-2-14-1-26 3-37" fill="none" stroke="#1f7a4d" stroke-width="6" stroke-linecap="round"/>
+    <path d="M0-19C-17-21-30-31-38-47C-20-48-6-39 2-24Z" fill="#1f7a4d"/>
+    <path d="M2-28C16-34 28-45 34-60C19-59 6-49-2-35Z" fill="#9bc77e"/>
+  </g>
+  <text x="52" y="212" fill="#5f6f66" font-family="'Segoe UI','Microsoft YaHei',sans-serif" font-size="15" font-weight="700" letter-spacing="4">SEKAI PETPLANT · PET &amp; PLANT CARE</text>
+</svg>
